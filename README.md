@@ -51,8 +51,9 @@ Bản **Việt hóa Scavland** (Bản dịch Tiếng Việt / Vietsub / Vietname
 
 ---
 
-## Dành cho người muốn tự dịch / chỉnh sửa
+## Dành cho người muốn tự dịch / Báo lỗi
 
+- **Trang tra cứu & Báo lỗi trực tuyến (không cần tài khoản GitHub):** [https://diiexe.github.io/Scavland-VietHoa/](https://diiexe.github.io/Scavland-VietHoa/)
 - **File đối chiếu Anh / Nga / Việt:** `src/translated_text/steam_0.9.23_compare_en_ru_vi.json`
 - **File Tiếng Việt đầy đủ:** `src/translated_text/vi_0.9.23_full_tables.json`
 - **Tự sửa nhanh trong game:** Sửa trực tiếp trong `<Thư mục game>\Mods\ScavlandVietHoa\Content\Localization\strings.json` (lưu UTF-8), mở lại game là thấy thay đổi ngay.

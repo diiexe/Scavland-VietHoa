@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scavland Việt Hóa — Tra cứu & Báo lỗi (By Diiexe)</title>
+<style>
+  :root {
+    --bg: #111316;
+    --panel: #191c21;
+    --panel2: #14171b;
+    --line: #2a2f38;
+    --text: #e7e9ee;
+    --muted: #98a1b0;
+    --accent: #e09f3e;
+    --accent-dark: #b87b22;
+    --ok: #43a047;
+    --danger: #e55353;
+    --info: #4fc3f7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  header {
+    background: #15181d;
+    border-bottom: 1px solid var(--line);
+    padding: 16px 20px;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .head-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  h1 { margin: 0; font-size: 20px; color: var(--accent); }
+  .sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #232830;
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 7px 13px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn:hover { background: #2c333d; text-decoration: none; }
+  .btn-primary { background: var(--accent); color: #121417; border-color: var(--accent); }
+  .btn-primary:hover { background: #ebb055; }
+  .btn-ok { background: #2e7d32; border-color: #43a047; color: #fff; }
+  .btn-ok:hover { background: #388e3c; }
+  .btn-danger { background: #3b1e20; border-color: #6b2b30; color: #f5b5b5; }
+  .btn-danger:hover { background: #4d2528; }
+  .btn-sm { padding: 4px 9px; font-size: 12px; }
+
+  .banner {
+    margin: 14px auto 0;
+    background: #17212b;
+    border: 1px solid #294158;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #cfe4f7;
+  }
+  .banner strong { color: #fff; }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0 14px;
+  }
+  .tab {
+    background: var(--panel);
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 9px 16px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .tab.active {
+    background: var(--accent);
+    color: #121417;
+    border-color: var(--accent);
+  }
+  .badge {
+    display: inline-block;
+    background: #2b313b;
+    color: #fff;
+    border-radius: 999px;
+    padding: 1px 7px;
+    font-size: 11px;
+    margin-left: 4px;
+  }
+  .tab.active .badge { background: #121417; color: var(--accent); }
+
+  main { padding: 0 20px 60px; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .card h2 { margin: 0 0 10px; font-size: 16px; color: var(--accent); }
+
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  input, select, textarea {
+    background: var(--panel2);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 8px 11px;
+    font-size: 13.5px;
+    font-family: inherit;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .grow { flex: 1; min-width: 220px; }
+  label.field { display: block; margin-bottom: 12px; }
+  label.field span { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+  label.field input, label.field select, label.field textarea { width: 100%; }
+  textarea { min-height: 92px; resize: vertical; }
+
+  .results { margin-top: 12px; display: grid; gap: 8px; max-height: 460px; overflow-y: auto; padding-right: 4px; }
+  .res-item {
+    background: var(--panel2);
+    border: 1px solid #242932;
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .res-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 6px; font-size: 12px; }
+  .key { font-family: ui-monospace, Consolas, monospace; color: var(--muted); word-break: break-all; }
+  .tbl-tag { background: #263140; color: #90caf9; padding: 1px 7px; border-radius: 4px; font-weight: 700; font-size: 11px; }
+  .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .box { background: #101216; border: 1px solid #20242c; border-radius: 6px; padding: 7px 9px; white-space: pre-wrap; word-break: break-word; font-size: 13px; }
+  .box small { display: block; color: var(--muted); font-size: 11px; margin-bottom: 2px; text-transform: uppercase; }
+
+  .queue-item {
+    background: var(--panel2);
+    border: 1px solid #303946;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .queue-item textarea { min-height: 58px; margin-top: 6px; width: 100%; }
+
+  .status-msg {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .status-msg.ok { display: block; background: #18301e; border: 1px solid #2e6b3a; color: #b9f0c4; }
+  .status-msg.warn { display: block; background: #332613; border: 1px solid #75531d; color: #ffe0a3; }
+  .status-msg.err { display: block; background: #36181a; border: 1px solid #7a2c31; color: #f7b7bc; }
+
+  .muted { color: var(--muted); font-size: 12.5px; }
+  .hidden { display: none !important; }
+  footer { text-align: center; color: var(--muted); font-size: 12.5px; padding: 20px; border-top: 1px solid var(--line); }
+
+  @media (max-width: 780px) {
+    .cols2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <h1>Scavland Việt Hóa — Tra cứu &amp; Báo lỗi</h1>
+        <div class="sub">Hỗ trợ Steam v0.9.23 (Mod v3.0.0) &bull; Không cần tài khoản GitHub hay đăng nhập</div>
+      </div>
+      <div class="nav-links">
+        <a class="btn btn-primary" href="https://github.com/diiexe/Scavland-VietHoa/releases" target="_blank" rel="noopener">Tải bản Việt Hóa</a>
+        <a class="btn" href="https://github.com/diiexe/Scavland-VietHoa" target="_blank" rel="noopener">Mã nguồn GitHub</a>
+      </div>
+    </div>
+    <div class="banner">
+      <strong>MIỄN PHÍ 100% bởi Diiexe:</strong> Bản dịch chia sẻ phi thương mại. Nếu bạn thấy câu dịch chưa ổn, lỗi font hoặc không cài được mod, hãy gửi báo lỗi ngay bên dưới để mình cập nhật ở bản sau.
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="tabs">
+      <button class="tab active" id="tab-trans">1. Báo lỗi / Sửa câu dịch <span class="badge" id="q-count">0</span></button>
+      <button class="tab" id="tab-bug">2. Không cài được mod / Lỗi trong game</button>
+    </div>
+
+    <!-- TAB 1: TRANSLATION REPORT -->
+    <section id="sec-trans">
+      <div class="card">
+        <h2>Bước 1: Tìm câu bị lỗi trong game (9.559 dòng)</h2>
+        <div class="row">
+          <input id="search-input" class="grow" type="search" placeholder="Gõ vài chữ Tiếng Việt, Tiếng Anh, Tiếng Nga hoặc ID câu thấy sai trong game...">
+          <select id="table-filter"><option value="">Tất cả bảng</option></select>
+          <button class="btn" id="btn-manual-add">+ Tự nhập câu bằng tay</button>
+        </div>
+        <div class="muted" id="load-status" style="margin-top:8px">Đang tải dữ liệu bản dịch từ GitHub...</div>
+        <div class="results" id="search-results"></div>
+      </div>
+
+      <div class="card">
+        <h2>Bước 2: Danh sách câu bạn muốn yêu cầu sửa</h2>
+        <div id="queue-list"><div class="muted">Chưa chọn câu nào. Hãy tìm ở ô trên và bấm <strong>+ Thêm để sửa</strong> (có thể chọn nhiều câu 1, 2, 3 cùng lúc).</div></div>
+
+        <div class="row" style="margin-top:12px">
+          <label class="field grow" style="margin:0">
+            <span>Phiên bản game / Mod bạn đang chơi</span>
+            <input id="t-version" type="text" value="Steam v0.9.23 / Mod v3.0.0">
+          </label>
+          <label class="field grow" style="margin:0">
+            <span>Link ảnh chụp màn hình (tùy chọn — Imgur, Lightshot...)</span>
+            <input id="t-img" type="url" placeholder="https://...">
+          </label>
+        </div>
+
+        <div class="row" style="margin-top:14px">
+          <button class="btn btn-ok" id="btn-send-trans">Gửi yêu cầu sửa dịch</button>
+          <button class="btn" id="btn-copy-trans">Sao chép nội dung báo lỗi</button>
+          <button class="btn btn-danger btn-sm" id="btn-clear-queue" style="margin-left:auto">Xóa danh sách</button>
+        </div>
+        <div class="status-msg" id="status-trans"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: INSTALL / MOD BUG REPORT -->
+    <section id="sec-bug" class="hidden">
+      <div class="card">
+        <h2>Báo lỗi cài đặt hoặc lỗi Mod trong game</h2>
+        <div class="row">
+          <label class="field grow">
+            <span>Loại vấn đề gặp phải</span>
+            <select id="b-type">
+              <option value="Khong cai duoc mod">Không cài được mod (.bat báo lỗi / không nhận thư mục)</option>
+              <option value="Loi font / mat dau">Lỗi font chữ / mất dấu / tràn khung</option>
+              <option value="Mod loi / vang game">Mod không hiện Tiếng Việt / văng game</option>
+              <option value="Gop y khac">Góp ý / Vấn đề khác</option>
+            </select>
+          </label>
+          <label class="field grow">
+            <span>Phiên bản game bạn đang dùng</span>
+            <input id="b-version" type="text" value="Steam v0.9.23 / Mod v3.0.0" placeholder="VD: Steam v0.9.23">
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Mô tả chi tiết lỗi (bạn đã bấm gì, màn hình hiện thông báo gì...)</span>
+          <textarea id="b-desc" placeholder="Ví dụ: Mình chạy Cai_Dat_Viet_Hoa.bat chọn 1, dán đường dẫn game nhưng báo lỗi..."></textarea>
+        </label>
+
+        <label class="field">
+          <span>Link ảnh chụp màn hình lỗi (tùy chọn — up lên Imgur / Postimages / Lightshot rồi dán link vào đây)</span>
+          <input id="b-img" type="url" placeholder="https://...">
+        </label>
+
+        <div id="imgbb-box" class="hidden" style="margin-bottom:12px">
+          <label class="field" style="margin:0">
+            <span>Hoặc chọn / dán (Ctrl+V) ảnh trực tiếp:</span>
+            <input id="b-file" type="file" accept="image/*">
+          </label>
+          <div class="muted" id="imgbb-status"></div>
+        </div>
+
+        <div class="row">
+          <button class="btn btn-ok" id="btn-send-bug">Gửi báo lỗi</button>
+          <button class="btn" id="btn-copy-bug">Sao chép nội dung</button>
+        </div>
+        <div class="status-msg" id="status-bug"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  Thực hiện bởi <a href="https://github.com/diiexe" target="_blank" rel="noopener">Diiexe</a> &bull; Chia sẻ miễn phí 100% phi thương mại
+</footer>
+
+<script>
+// ============================================================================
+// CẤU HÌNH KẾT NỐI GOOGLE FORM (Điền sau khi tạo Google Form 5 ô)
+// ============================================================================
+const CONFIG = {
+  GAME_NAME: 'Scavland',
+  DATA_URL: 'https://raw.githubusercontent.com/diiexe/Scavland-VietHoa/main/src/translated_text/steam_0.9.23_compare_en_ru_vi.json',
+  // Ví dụ: 'https://docs.google.com/forms/d/e/1FAIpQLSe.../formResponse'
+  GOOGLE_FORM_ACTION: '',
+  ENTRY_GAME: '',      // entry.xxxxxxxx (Tên Game)
+  ENTRY_TYPE: '',      // entry.xxxxxxxx (Loại báo lỗi)
+  ENTRY_VERSION: '',   // entry.xxxxxxxx (Phiên bản game)
+  ENTRY_CONTENT: '',   // entry.xxxxxxxx (Nội dung chi tiết / Danh sách câu cần sửa)
+  ENTRY_IMAGE: '',     // entry.xxxxxxxx (Link ảnh chụp)
+  IMGBB_API_KEY: '',   // Tùy chọn (miễn phí tại api.imgbb.com)
+};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+let ALL_ROWS = [];
+let QUEUE = [];
+
+// Switch tabs
+['trans', 'bug'].forEach(t => {
+  $('tab-' + t).onclick = () => {
+    ['trans', 'bug'].forEach(k => {
+      $('tab-' + k).classList.toggle('active', k === t);
+      $('sec-' + k).classList.toggle('hidden', k !== t);
+    });
+  };
+});
+
+// Enable direct image upload if IMGBB_API_KEY is configured
+if (CONFIG.IMGBB_API_KEY) {
+  $('imgbb-box').classList.remove('hidden');
+  async function uploadImgBB(file) {
+    $('imgbb-status').textContent = 'Đang tải ảnh lên ImgBB...';
+    const fd = new FormData();
+    fd.append('image', file);
+    try {
+      const r = await fetch(`https://api.imgbb.com/1/upload?key=${encodeURIComponent(CONFIG.IMGBB_API_KEY)}`, { method: 'POST', body: fd });
+      const j = await r.json();
+      if (j.success && j.data?.url) {
+        $('b-img').value = j.data.url;
+        $('imgbb-status').textContent = 'Đã tải ảnh xong: ' + j.data.url;
+      } else {
+        $('imgbb-status').textContent = 'Tải ảnh thất bại, bạn hãy dán link ảnh thủ công.';
+      }
+    } catch {
+      $('imgbb-status').textContent = 'Lỗi mạng khi tải ảnh.';
+    }
+  }
+  $('b-file').onchange = e => { if (e.target.files[0]) uploadImgBB(e.target.files[0]); };
+  window.addEventListener('paste', e => {
+    const item = [...(e.clipboardData?.items || [])].find(i => i.type.startsWith('image/'));
+    if (item && !$('sec-bug').classList.contains('hidden')) uploadImgBB(item.getAsFile());
+  });
+}
+
+// Load 9,559 lines from public GitHub raw JSON
+async function loadData() {
+  try {
+    const res = await fetch(CONFIG.DATA_URL);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const json = await res.json();
+    const tables = Object.keys(json).sort();
+    $('table-filter').innerHTML = '<option value="">Tất cả bảng (' + tables.length + ')</option>' +
+      tables.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('');
+    ALL_ROWS = [];
+    for (const t of tables) {
+      for (const [id, obj] of Object.entries(json[t])) {
+        ALL_ROWS.push({ table: t, id, en: obj.en || '', ru: obj.ru || '', vi: obj.vi || '', hay: (t + ' ' + id + ' ' + (obj.en||'') + ' ' + (obj.ru||'') + ' ' + (obj.vi||'')).toLowerCase() });
+      }
+    }
+    $('load-status').textContent = `Đã tải xong ${ALL_ROWS.length.toLocaleString('vi-VN')} câu. Gõ từ khóa vào ô tìm kiếm phía trên để lọc.`;
+  } catch (e) {
+    $('load-status').textContent = 'Không tải được dữ liệu tự động (' + e.message + '). Bạn vẫn có thể bấm "+ Tự nhập câu bằng tay".';
+  }
+}
+loadData();
+
+function renderSearch() {
+  const q = $('search-input').value.trim().toLowerCase();
+  const tbl = $('table-filter').value;
+  if (!q && !tbl) {
+    $('search-results').innerHTML = '';
+    return;
+  }
+  const matches = [];
+  for (let i = 0; i < ALL_ROWS.length; i++) {
+    const r = ALL_ROWS[i];
+    if (tbl && r.table !== tbl) continue;
+    if (q && !r.hay.includes(q)) continue;
+    matches.push(r);
+    if (matches.length >= 40) break;
+  }
+  if (!matches.length) {
+    $('search-results').innerHTML = '<div class="muted">Không tìm thấy câu nào khớp. Thử từ khóa ngắn hơn hoặc bấm "+ Tự nhập câu bằng tay".</div>';
+    return;
+  }
+  $('search-results').innerHTML = matches.map((r, idx) => `
+    <div class="res-item">
+      <div class="res-meta">
+        <div><span class="tbl-tag">${esc(r.table)}</span> <span class="key">${esc(r.id)}</span></div>
+        <button class="btn btn-primary btn-sm" data-add="${idx}">+ Thêm để sửa</button>
+      </div>
+      <div class="cols2">
+        <div class="box"><small>English gốc</small>${esc(r.en)}</div>
+        <div class="box"><small>Tiếng Việt hiện tại</small>${esc(r.vi)}</div>
+      </div>
+    </div>
+  `).join('');
+
+  $('search-results').querySelectorAll('[data-add]').forEach(btn => {
+    btn.onclick = () => {
+      const r = matches[Number(btn.dataset.add)];
+      if (QUEUE.some(x => x.table === r.table && x.id === r.id)) return;
+      QUEUE.push({ table: r.table, id: r.id, en: r.en, vi: r.vi, suggest: '', note: '' });
+      renderQueue();
+    };
+  });
+}
+
+let searchTimer;
+$('search-input').oninput = () => { clearTimeout(searchTimer); searchTimer = setTimeout(renderSearch, 180); };
+$('table-filter').onchange = renderSearch;
+
+$('btn-manual-add').onclick = () => {
+  QUEUE.push({ table: 'Tu_nhap', id: 'Cau_' + (QUEUE.length + 1), en: '', vi: '', suggest: '', note: '', manual: true });
+  renderQueue();
+};
+
+$('btn-clear-queue').onclick = () => {
+  QUEUE = [];
+  renderQueue();
+};
+
+function renderQueue() {
+  $('q-count').textContent = QUEUE.length;
+  if (!QUEUE.length) {
+    $('queue-list').innerHTML = '<div class="muted">Chưa chọn câu nào. Hãy tìm ở ô trên và bấm <strong>+ Thêm để sửa</strong> (có thể chọn nhiều câu 1, 2, 3 cùng lúc).</div>';
+    return;
+  }
+  $('queue-list').innerHTML = QUEUE.map((q, i) => `
+    <div class="queue-item" data-qidx="${i}">
+      <div class="res-meta">
+        <div><strong>Câu #${i + 1}</strong> &bull; <span class="tbl-tag">${esc(q.table)}</span> <span class="key">${esc(q.id)}</span></div>
+        <button class="btn btn-danger btn-sm" data-rm="${i}">Xóa</button>
+      </div>
+      ${q.manual
+        ? `<input data-f="vi" style="width:100%;margin-bottom:6px" placeholder="Câu hiện tại trong game bạn thấy sai..." value="${esc(q.vi)}">`
+        : `<div class="muted" style="margin-bottom:4px"><strong>EN:</strong> ${esc(q.en)}</div>
+           <div class="muted" style="margin-bottom:4px"><strong>VI hiện tại:</strong> ${esc(q.vi)}</div>`
+      }
+      <textarea data-f="suggest" placeholder="Nhập câu tiếng Việt bạn đề xuất sửa lại (hoặc mô tả lỗi của câu này)...">${esc(q.suggest)}</textarea>
+    </div>
+  `).join('');
+
+  $('queue-list').querySelectorAll('[data-rm]').forEach(b => {
+    b.onclick = () => { QUEUE.splice(Number(b.dataset.rm), 1); renderQueue(); };
+  });
+  $('queue-list').querySelectorAll('[data-f]').forEach(el => {
+    el.oninput = () => {
+      const idx = Number(el.closest('[data-qidx]').dataset.qidx);
+      QUEUE[idx][el.dataset.f] = el.value;
+    };
+  });
+}
+
+function buildTransText() {
+  return QUEUE.map((q, i) => [
+    `[${i + 1}] ${q.table} / ${q.id}`,
+    q.en ? `EN: ${q.en}` : null,
+    `VI cu: ${q.vi}`,
+    `De xuat sua: ${q.suggest || '(chua ghi)'}`,
+  ].filter(Boolean).join('\n')).join('\n\n---\n\n');
+}
+
+function showStatus(elId, cls, text) {
+  const el = $(elId);
+  el.className = 'status-msg ' + cls;
+  el.textContent = text;
+}
+
+async function submitToGoogleForm({ type, version, content, image, statusId }) {
+  if (!CONFIG.GOOGLE_FORM_ACTION || !CONFIG.ENTRY_CONTENT) {
+    try { await navigator.clipboard.writeText(`[${CONFIG.GAME_NAME} | ${type} | ${version}]\n\n${content}${image ? '\n\nAnh: ' + image : ''}`); } catch {}
+    showStatus(statusId, 'warn', 'Chủ dự án chưa gắn link Google Form vào trang này. Nội dung báo lỗi đã được tự động sao chép vào bộ nhớ tạm để bạn gửi trực tiếp!');
+    return false;
+  }
+  const fd = new URLSearchParams();
+  if (CONFIG.ENTRY_GAME) fd.append(CONFIG.ENTRY_GAME, CONFIG.GAME_NAME);
+  if (CONFIG.ENTRY_TYPE) fd.append(CONFIG.ENTRY_TYPE, type);
+  if (CONFIG.ENTRY_VERSION) fd.append(CONFIG.ENTRY_VERSION, version);
+  fd.append(CONFIG.ENTRY_CONTENT, content);
+  if (CONFIG.ENTRY_IMAGE && image) fd.append(CONFIG.ENTRY_IMAGE, image);
+
+  try {
+    await fetch(CONFIG.GOOGLE_FORM_ACTION, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: fd.toString(),
+    });
+    showStatus(statusId, 'ok', 'Đã gửi báo lỗi thành công! Cảm ơn bạn đã đóng góp cải thiện bản Việt hóa.');
+    return true;
+  } catch (e) {
+    showStatus(statusId, 'err', 'Không gửi được do lỗi mạng (' + e.message + '). Bạn hãy bấm "Sao chép nội dung" để gửi thủ công.');
+    return false;
+  }
+}
+
+$('btn-send-trans').onclick = async () => {
+  if (!QUEUE.length) return showStatus('status-trans', 'err', 'Bạn chưa thêm câu nào vào danh sách cần sửa.');
+  const content = buildTransText();
+  const ok = await submitToGoogleForm({
+    type: 'Sua ban dich',
+    version: $('t-version').value.trim(),
+    content,
+    image: $('t-img').value.trim(),
+    statusId: 'status-trans',
+  });
+  if (ok) { QUEUE = []; renderQueue(); $('t-img').value = ''; }
+};
+
+$('btn-copy-trans').onclick = async () => {
+  if (!QUEUE.length) return showStatus('status-trans', 'err', 'Chưa có câu nào để sao chép.');
+  await navigator.clipboard.writeText(buildTransText());
+  showStatus('status-trans', 'ok', 'Đã sao chép toàn bộ danh sách câu cần sửa vào bộ nhớ tạm.');
+};
+
+$('btn-send-bug').onclick = async () => {
+  const desc = $('b-desc').value.trim();
+  if (!desc) return showStatus('status-bug', 'err', 'Vui lòng nhập mô tả lỗi trước khi gửi.');
+  const ok = await submitToGoogleForm({
+    type: $('b-type').value,
+    version: $('b-version').value.trim(),
+    content: desc,
+    image: $('b-img').value.trim(),
+    statusId: 'status-bug',
+  });
+  if (ok) { $('b-desc').value = ''; $('b-img').value = ''; }
+};
+
+$('btn-copy-bug').onclick = async () => {
+  const text = `[${CONFIG.GAME_NAME} | ${$('b-type').value} | ${$('b-version').value}]\n${$('b-desc').value}\n${$('b-img').value ? 'Anh: ' + $('b-img').value : ''}`;
+  await navigator.clipboard.writeText(text);
+  showStatus('status-bug', 'ok', 'Đã sao chép nội dung báo lỗi vào bộ nhớ tạm.');
+};
+</script>
+</body>
+</html>
