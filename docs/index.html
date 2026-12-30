@@ -3,9 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="favicon.png">
 <title>Scavland Việt Hóa — Báo lỗi &amp; Sửa dịch</title>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad" async defer onerror="onTurnstileError()"></script>
 <style>
   :root {
+    color-scheme: dark;
     --bg: #0e1013;
     --surface: #15181d;
     --line: #23272f;
@@ -14,8 +17,14 @@
     --fg-inv: #0e1013;
     --danger: #e06c75;
     --ok: #73c991;
+    --warn: #d9a05b;
   }
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: #2b303a transparent; }
+  *::-webkit-scrollbar { width: 6px; height: 6px; }
+  *::-webkit-scrollbar-track { background: transparent; }
+  *::-webkit-scrollbar-thumb { background: #2b303a; border-radius: 3px; }
+  *::-webkit-scrollbar-thumb:hover { background: #434b59; }
+
   body {
     margin: 0;
     background: var(--bg);
@@ -61,7 +70,7 @@
   .tab.active { color: var(--text); border-bottom-color: var(--text); }
   .tab .n { color: var(--muted); font-size: 12px; margin-left: 4px; }
 
-  main { padding-bottom: 72px; }
+  main { padding-bottom: 64px; }
   .hidden { display: none !important; }
 
   .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
@@ -89,27 +98,36 @@
     cursor: pointer;
     white-space: nowrap;
   }
-  .btn:hover { border-color: #444c5a; }
+  .btn:hover:not(:disabled) { border-color: #444c5a; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
   .btn-primary {
     background: var(--text);
     color: var(--fg-inv);
     border-color: var(--text);
     font-weight: 600;
   }
-  .btn-primary:hover { opacity: 0.9; }
+  .btn-primary:hover:not(:disabled) { opacity: 0.9; }
   .btn-ghost {
     background: none;
     border: none;
     color: var(--muted);
     padding: 4px 6px;
     font-size: 12.5px;
+    cursor: pointer;
   }
   .btn-ghost:hover { color: var(--text); }
   .btn-ghost.del:hover { color: var(--danger); }
 
   .hint { color: var(--muted); font-size: 12.5px; margin-top: 8px; }
+  .hint.over { color: var(--danger); }
 
-  .list { margin-top: 14px; border-top: 1px solid var(--line); max-height: 380px; overflow-y: auto; }
+  .list {
+    margin-top: 14px;
+    border-top: 1px solid var(--line);
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 6px;
+  }
   .list:empty { border-top: none; margin-top: 0; }
   .item {
     padding: 12px 0;
@@ -128,52 +146,79 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin: 28px 0 12px;
-    font-size: 13px;
+    gap: 12px;
+    margin: 26px 0 10px;
+    font-size: 12.5px;
     font-weight: 600;
     color: var(--muted);
     text-transform: uppercase;
     letter-spacing: 0.04em;
   }
+  .section-meta { display: flex; align-items: center; gap: 10px; text-transform: none; letter-spacing: 0; font-weight: 400; }
 
   .q-item {
-    padding: 12px 0;
+    padding: 14px 0;
     border-bottom: 1px solid var(--line);
   }
-  .q-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
-  .q-item textarea { min-height: 54px; margin-top: 6px; }
+  .q-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+  .q-top-right { display: flex; align-items: center; gap: 8px; }
+  .q-tag-select { width: auto; padding: 4px 8px; font-size: 12px; }
+  .q-item textarea { min-height: 54px; margin-top: 8px; }
 
   .field { display: block; margin-bottom: 14px; }
   .field > span { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 5px; }
 
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
 
-  .actions { display: flex; gap: 8px; align-items: center; margin-top: 18px; }
-  .msg { margin-top: 12px; font-size: 13px; display: none; }
-  .msg.ok { display: block; color: var(--ok); }
-  .msg.warn { display: block; color: #d9a05b; }
-  .msg.err { display: block; color: var(--danger); }
-
-  footer {
-    border-top: 1px solid var(--line);
-    padding: 20px 0 36px;
-    font-size: 12.5px;
-    color: #636b78;
+  .img-picker {
     display: flex;
-    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .img-picker input[type=file] { display: none; }
+  .img-list {
+    margin-top: 8px;
+    display: flex;
     flex-wrap: wrap;
     gap: 8px;
   }
+  .img-preview {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 5px 8px 5px 5px;
+  }
+  .img-preview img {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 4px;
+    display: block;
+  }
+  .img-preview .meta { font-size: 12px; color: var(--muted); max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .turnstile-slot { margin-top: 16px; min-height: 65px; }
+  .actions { display: flex; gap: 8px; align-items: center; margin-top: 14px; }
+  .msg { margin-top: 12px; font-size: 13px; display: none; }
+  .msg.ok { display: block; color: var(--ok); }
+  .msg.warn { display: block; color: var(--warn); }
+  .msg.err { display: block; color: var(--danger); }
+
   @media (max-width: 600px) { .grid2 { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="brand">Scavland Việt Hóa <span>v3.0.0 · Steam v0.9.23</span></div>
+    <div class="brand" id="brand-title">Scavland Việt Hóa <span id="brand-ver"></span></div>
     <nav class="links">
       <a href="https://github.com/diiexe/Scavland-VietHoa/releases" target="_blank" rel="noopener">Tải bản dịch</a>
       <a href="https://github.com/diiexe/Scavland-VietHoa" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://discord.gg/4TYPScgwA6" target="_blank" rel="noopener">Discord hỗ trợ</a>
     </nav>
   </header>
 
@@ -186,7 +231,7 @@
     <!-- TAB 1 -->
     <section id="sec-trans">
       <div class="row">
-        <input id="search-input" class="grow" type="search" placeholder="Tìm câu thấy sai trong game (Tiếng Việt, Anh hoặc ID)...">
+        <input id="search-input" class="grow" type="search" placeholder="Tìm câu thấy sai (gõ có dấu hoặc không dấu, Anh hoặc ID)...">
         <select id="table-filter" style="width:auto;min-width:150px"><option value="">Tất cả bảng</option></select>
         <button class="btn" id="btn-manual-add">Tự nhập câu</button>
       </div>
@@ -195,21 +240,30 @@
 
       <div class="section-head">
         <span>Danh sách câu cần sửa</span>
-        <button class="btn-ghost del hidden" id="btn-clear-queue">Xóa hết</button>
+        <div class="section-meta">
+          <span id="char-counter"></span>
+          <button class="btn-ghost del hidden" id="btn-clear-queue">Xóa hết</button>
+        </div>
       </div>
       <div id="queue-list"><div class="hint">Chưa có câu nào. Tìm ở trên rồi bấm <strong>Chọn</strong> (có thể chọn nhiều câu cùng lúc).</div></div>
 
       <div class="grid2">
         <label class="field" style="margin:0">
           <span>Phiên bản game</span>
-          <input id="t-version" type="text" value="Steam v0.9.23 / Mod v3.0.0">
+          <input id="t-version" type="text">
         </label>
-        <label class="field" style="margin:0">
-          <span>Link ảnh chụp (tùy chọn)</span>
-          <input id="t-img" type="url" placeholder="https://...">
-        </label>
+        <div class="field" style="margin:0">
+          <span>Ảnh chụp (tối đa 3 · Ctrl+V hoặc dán link)</span>
+          <div class="img-picker">
+            <label class="btn" for="t-file">Chọn ảnh</label>
+            <input id="t-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple>
+            <input id="t-img" class="grow" type="url" placeholder="Hoặc dán link ảnh https://...">
+          </div>
+          <div class="img-list" id="t-preview"></div>
+        </div>
       </div>
 
+      <div class="turnstile-slot" id="ts-t"></div>
       <div class="actions">
         <button class="btn btn-primary" id="btn-send-trans">Gửi yêu cầu</button>
         <button class="btn" id="btn-copy-trans">Sao chép</button>
@@ -223,36 +277,37 @@
         <label class="field">
           <span>Loại lỗi</span>
           <select id="b-type">
-            <option value="Khong cai duoc mod">Không cài được mod</option>
-            <option value="Loi font / mat dau">Lỗi font / mất dấu</option>
-            <option value="Mod loi / vang game">Mod không chạy / văng game</option>
-            <option value="Khac">Khác</option>
+            <option value="Không cài được mod">Không cài được mod</option>
+            <option value="Còn sót Tiếng Anh">Còn sót Tiếng Anh</option>
+            <option value="Lỗi font / mất dấu">Lỗi font / mất dấu</option>
+            <option value="Tràn khung / lệch UI">Tràn khung / lệch UI</option>
+            <option value="Không hiện Tiếng Việt">Không hiện Tiếng Việt</option>
+            <option value="Văng game / Crash">Văng game / Crash</option>
+            <option value="Góp ý khác">Góp ý khác</option>
           </select>
         </label>
         <label class="field">
           <span>Phiên bản game</span>
-          <input id="b-version" type="text" value="Steam v0.9.23 / Mod v3.0.0">
+          <input id="b-version" type="text">
         </label>
       </div>
 
       <label class="field">
         <span>Mô tả lỗi</span>
-        <textarea id="b-desc" placeholder="Mô tả ngắn gọn lỗi bạn gặp phải hoặc thông báo lỗi từ bộ cài..."></textarea>
+        <textarea id="b-desc" maxlength="8000" placeholder="Mô tả ngắn gọn lỗi bạn gặp phải hoặc thông báo lỗi từ bộ cài..."></textarea>
       </label>
 
-      <label class="field">
-        <span>Link ảnh chụp (tùy chọn)</span>
-        <input id="b-img" type="url" placeholder="https://...">
-      </label>
-
-      <div id="imgbb-box" class="hidden">
-        <label class="field">
-          <span>Hoặc chọn / dán (Ctrl+V) ảnh trực tiếp</span>
-          <input id="b-file" type="file" accept="image/*">
-        </label>
-        <div class="hint" id="imgbb-status" style="margin-top:-8px;margin-bottom:12px"></div>
+      <div class="field">
+        <span>Ảnh chụp màn hình (tối đa 3 · chọn file, Ctrl+V hoặc dán link)</span>
+        <div class="img-picker">
+          <label class="btn" for="b-file">Chọn ảnh</label>
+          <input id="b-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple>
+          <input id="b-img" class="grow" type="url" placeholder="Hoặc dán link ảnh https://...">
+        </div>
+        <div class="img-list" id="b-preview"></div>
       </div>
 
+      <div class="turnstile-slot" id="ts-b"></div>
       <div class="actions">
         <button class="btn btn-primary" id="btn-send-bug">Gửi báo lỗi</button>
         <button class="btn" id="btn-copy-bug">Sao chép</button>
@@ -260,31 +315,118 @@
       <div class="msg" id="status-bug"></div>
     </section>
   </main>
-
-  <footer>
-    <span>Miễn phí 100% bởi <a href="https://github.com/diiexe" target="_blank" rel="noopener">Diiexe</a></span>
-    <span>Không cần tài khoản GitHub</span>
-  </footer>
 </div>
 
 <script>
 const CONFIG = {
   GAME_NAME: 'Scavland',
+  GAME_VERSION: 'Steam v0.9.23',
+  MOD_VERSION: 'v3.0.0',
   DATA_URL: 'https://raw.githubusercontent.com/diiexe/Scavland-VietHoa/main/src/translated_text/steam_0.9.23_compare_en_ru_vi.json',
-  GOOGLE_FORM_ACTION: '',
-  ENTRY_GAME: '',
-  ENTRY_TYPE: '',
-  ENTRY_VERSION: '',
-  ENTRY_CONTENT: '',
-  ENTRY_IMAGE: '',
-  IMGBB_API_KEY: '',
+  WORKER_SUBMIT_URL: 'https://diiexe-report-api.nguyexndii-2003.workers.dev/submit',
+  TURNSTILE_SITEKEY: '0x4AAAAAAHJjYb3JUNlayu1_',
+  TURNSTILE_ACTION: 'report_submit',
+  MAX_IMAGES: 3,
+  MAX_IMG_BYTES: 2 * 1024 * 1024,
+  MAX_IMG_DIM: 1920,
+  MAX_CONTENT_CHARS: 8000,
+  MAX_QUEUE_ITEMS: 15,
 };
 
+const LINE_TAGS = [
+  'Word-by-word / Nghe cứng',
+  'Dịch sai nghĩa',
+  'Sai xưng hô',
+  'Chửi chưa đủ gắt',
+  'Lỗi chính tả / dấu',
+  'Tràn khung UI',
+  'Khác',
+];
+
+const ALLOWED_MIMES = new Set(['image/png', 'image/jpeg', 'image/webp', 'image/gif']);
+const STORAGE_KEY = `diiexe_report_queue_${CONFIG.GAME_NAME.toLowerCase().replace(/[^a-z0-9]/g, '')}_v1`;
+const DEFAULT_VERSION_STR = `${CONFIG.GAME_VERSION} / Mod ${CONFIG.MOD_VERSION}`;
+
 const $ = id => document.getElementById(id);
-const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+}[c]));
+const stripAccents = s => String(s ?? '')
+  .normalize('NFD')
+  .replace(/[\u0300-\u036f]/g, '')
+  .replace(/đ/g, 'd')
+  .replace(/Đ/g, 'D')
+  .toLowerCase();
+
+$('brand-ver').textContent = `${CONFIG.MOD_VERSION} · ${CONFIG.GAME_VERSION}`;
+$('t-version').value = DEFAULT_VERSION_STR;
+$('b-version').value = DEFAULT_VERSION_STR;
 
 let ALL_ROWS = [];
 let QUEUE = [];
+try {
+  const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  if (Array.isArray(raw)) {
+    QUEUE = raw
+      .filter(x => x && typeof x === 'object' && typeof x.id === 'string' && typeof x.table === 'string')
+      .slice(0, CONFIG.MAX_QUEUE_ITEMS)
+      .map(x => ({
+        table: String(x.table),
+        id: String(x.id),
+        en: String(x.en || ''),
+        vi: String(x.vi || ''),
+        tag: LINE_TAGS.includes(x.tag) ? x.tag : LINE_TAGS[0],
+        suggest: String(x.suggest || ''),
+        manual: Boolean(x.manual),
+      }));
+  }
+} catch { QUEUE = []; }
+
+const PENDING_FILES = { t: [], b: [] };
+const TS_WIDGETS = { t: null, b: null };
+const TS_TOKENS = { t: '', b: '' };
+let tsScriptFailed = false;
+let lastSubmitAt = 0;
+
+function saveQueue() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(QUEUE)); } catch {}
+}
+
+function activeTab() {
+  return $('sec-bug').classList.contains('hidden') ? 't' : 'b';
+}
+
+function mountTurnstile(prefix) {
+  if (TS_WIDGETS[prefix] !== null || !window.turnstile) return;
+  TS_WIDGETS[prefix] = window.turnstile.render('#ts-' + prefix, {
+    sitekey: CONFIG.TURNSTILE_SITEKEY,
+    action: CONFIG.TURNSTILE_ACTION,
+    theme: 'dark',
+    callback: token => { TS_TOKENS[prefix] = token; },
+    'expired-callback': () => { resetTurnstile(prefix); },
+    'error-callback': () => { TS_TOKENS[prefix] = ''; },
+  });
+}
+
+function resetTurnstile(prefix) {
+  TS_TOKENS[prefix] = '';
+  if (window.turnstile && TS_WIDGETS[prefix] !== null) {
+    try { window.turnstile.reset(TS_WIDGETS[prefix]); } catch {}
+  }
+}
+
+window.onTurnstileLoad = () => {
+  tsScriptFailed = false;
+  mountTurnstile(activeTab());
+};
+
+window.onTurnstileError = () => {
+  tsScriptFailed = true;
+  ['ts-t', 'ts-b'].forEach(id => {
+    $(id).innerHTML = '<div class="hint over">Không tải được xác minh chống bot (có thể do trình chặn quảng cáo). Hãy tắt chặn hoặc bấm <strong>Sao chép</strong> gửi qua Discord.</div>';
+  });
+};
+if (window.turnstile) mountTurnstile(activeTab());
 
 ['trans', 'bug'].forEach(t => {
   $('tab-' + t).onclick = () => {
@@ -292,33 +434,232 @@ let QUEUE = [];
       $('tab-' + k).classList.toggle('active', k === t);
       $('sec-' + k).classList.toggle('hidden', k !== t);
     });
+    mountTurnstile(t === 'trans' ? 't' : 'b');
   };
 });
 
-if (CONFIG.IMGBB_API_KEY) {
-  $('imgbb-box').classList.remove('hidden');
-  async function uploadImgBB(file) {
-    $('imgbb-status').textContent = 'Đang tải ảnh...';
-    const fd = new FormData();
-    fd.append('image', file);
+function setMsg(id, cls, text) {
+  const el = $(id);
+  el.className = 'msg ' + cls;
+  el.textContent = text;
+}
+
+function clearMsg(id) {
+  const el = $(id);
+  el.className = 'msg';
+  el.textContent = '';
+}
+
+function isValidHttpUrl(raw) {
+  if (!raw) return true;
+  if (raw.length > 500 || /[\r\n]/.test(raw)) return false;
+  try {
+    const u = new URL(raw);
+    return u.protocol === 'https:' || u.protocol === 'http:';
+  } catch { return false; }
+}
+
+// Client-side Canvas image compression (max 1920px, WebP/JPEG 0.82)
+async function compressImage(file) {
+  if (file.type === 'image/gif' && file.size <= CONFIG.MAX_IMG_BYTES) return file;
+  const imgUrl = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((resolve, reject) => {
+      const el = new Image();
+      el.onload = () => resolve(el);
+      el.onerror = reject;
+      el.src = imgUrl;
+    });
+    let w = img.naturalWidth;
+    let h = img.naturalHeight;
+    if (!w || !h) throw new Error('empty');
+    const resized = w > CONFIG.MAX_IMG_DIM || h > CONFIG.MAX_IMG_DIM;
+    if (resized) {
+      const scale = CONFIG.MAX_IMG_DIM / Math.max(w, h);
+      w = Math.round(w * scale);
+      h = Math.round(h * scale);
+    }
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+
+    let blob = await new Promise(r => canvas.toBlob(r, 'image/webp', 0.82));
+    let ext = 'webp';
+    if (!blob || blob.type !== 'image/webp') {
+      blob = await new Promise(r => canvas.toBlob(r, 'image/jpeg', 0.82));
+      ext = 'jpg';
+    }
+    if (!blob) return file;
+    if (!resized && blob.size >= file.size && file.size <= CONFIG.MAX_IMG_BYTES) {
+      return file;
+    }
+    const baseName = (file.name || 'screenshot').replace(/\.[^.]+$/, '');
+    return new File([blob], `${baseName}.${ext}`, { type: blob.type });
+  } finally {
+    URL.revokeObjectURL(imgUrl);
+  }
+}
+
+function renderPreviews(prefix) {
+  const list = PENDING_FILES[prefix];
+  const el = $(prefix + '-preview');
+  if (!list.length) { el.innerHTML = ''; return; }
+  el.innerHTML = list.map((f, i) => `
+    <div class="img-preview">
+      <img src="${f.url}" alt="">
+      <div class="meta" title="${esc(f.file.name)}">${esc(f.file.name)} (${Math.max(1, Math.round(f.file.size / 1024))} KB)</div>
+      <button class="btn-ghost del" type="button" data-rm-img="${i}">Xóa</button>
+    </div>
+  `).join('');
+  el.querySelectorAll('[data-rm-img]').forEach(b => {
+    b.onclick = () => {
+      const idx = Number(b.dataset.rmImg);
+      URL.revokeObjectURL(list[idx].url);
+      list.splice(idx, 1);
+      renderPreviews(prefix);
+    };
+  });
+}
+
+async function addPickedFiles(prefix, fileList) {
+  const statusId = prefix === 't' ? 'status-trans' : 'status-bug';
+  const list = PENDING_FILES[prefix];
+  let added = 0;
+  let hadErr = false;
+
+  for (const rawFile of fileList) {
+    const mimeOk = ALLOWED_MIMES.has(rawFile.type) || (!rawFile.type && /\.(png|jpe?g|webp|gif)$/i.test(rawFile.name));
+    if (!mimeOk) {
+      setMsg(statusId, 'err', `Tệp "${rawFile.name}" không được hỗ trợ (chỉ nhận PNG, JPG, WebP, GIF).`);
+      hadErr = true;
+      continue;
+    }
+    if (list.length >= CONFIG.MAX_IMAGES) {
+      setMsg(statusId, 'warn', `Tối đa ${CONFIG.MAX_IMAGES} ảnh cho mỗi lần gửi.`);
+      hadErr = true;
+      break;
+    }
     try {
-      const r = await fetch(`https://api.imgbb.com/1/upload?key=${encodeURIComponent(CONFIG.IMGBB_API_KEY)}`, { method: 'POST', body: fd });
-      const j = await r.json();
-      if (j.success && j.data?.url) {
-        $('b-img').value = j.data.url;
-        $('imgbb-status').textContent = 'Đã tải ảnh lên.';
-      } else {
-        $('imgbb-status').textContent = 'Tải ảnh thất bại.';
+      const file = await compressImage(rawFile);
+      if (file.size === 0 || file.size > CONFIG.MAX_IMG_BYTES) {
+        setMsg(statusId, 'err', `Ảnh "${rawFile.name}" vẫn vượt quá 2 MB sau khi nén.`);
+        hadErr = true;
+        continue;
       }
+      list.push({ file, url: URL.createObjectURL(file) });
+      added++;
     } catch {
-      $('imgbb-status').textContent = 'Lỗi mạng khi tải ảnh.';
+      setMsg(statusId, 'err', `Không thể đọc ảnh "${rawFile.name}".`);
+      hadErr = true;
     }
   }
-  $('b-file').onchange = e => { if (e.target.files[0]) uploadImgBB(e.target.files[0]); };
-  window.addEventListener('paste', e => {
-    const item = [...(e.clipboardData?.items || [])].find(i => i.type.startsWith('image/'));
-    if (item && !$('sec-bug').classList.contains('hidden')) uploadImgBB(item.getAsFile());
-  });
+  if (added > 0 && !hadErr) clearMsg(statusId);
+  $(prefix + '-file').value = '';
+  renderPreviews(prefix);
+}
+
+['t', 'b'].forEach(p => {
+  $(p + '-file').onchange = e => { if (e.target.files?.length) addPickedFiles(p, e.target.files); };
+});
+
+window.addEventListener('paste', e => {
+  const items = [...(e.clipboardData?.items || [])].filter(i => ALLOWED_MIMES.has(i.type));
+  if (items.length) addPickedFiles(activeTab(), items.map(i => i.getAsFile()).filter(Boolean));
+});
+
+async function copyTextSafe(text, statusId) {
+  try {
+    await navigator.clipboard.writeText(text);
+    setMsg(statusId, 'ok', 'Đã sao chép.');
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      setMsg(statusId, 'ok', 'Đã sao chép.');
+    } catch {
+      setMsg(statusId, 'err', 'Trình duyệt chặn quyền sao chép tự động.');
+    } finally {
+      document.body.removeChild(ta);
+    }
+  }
+}
+
+async function submitForm({ prefix, btnId, type, version, content, statusId }) {
+  const now = Date.now();
+  if (now - lastSubmitAt < 5000) {
+    setMsg(statusId, 'warn', 'Vui lòng chờ vài giây trước khi gửi tiếp.');
+    return false;
+  }
+  if (content.length > CONFIG.MAX_CONTENT_CHARS) {
+    setMsg(statusId, 'err', `Nội dung vượt quá ${CONFIG.MAX_CONTENT_CHARS.toLocaleString('vi-VN')} ký tự — hãy bớt số câu hoặc tách làm 2 lần gửi.`);
+    return false;
+  }
+  const manualImg = $(prefix + '-img').value.trim();
+  if (!isValidHttpUrl(manualImg)) {
+    setMsg(statusId, 'err', 'Link ảnh dán tay không hợp lệ (phải bắt đầu bằng https:// hoặc http://).');
+    return false;
+  }
+  const tsToken = TS_TOKENS[prefix];
+  if (!tsToken) {
+    if (tsScriptFailed) {
+      setMsg(statusId, 'err', 'Không tải được xác minh chống bot — hãy tắt trình chặn quảng cáo hoặc bấm Sao chép gửi qua Discord.');
+    } else {
+      if (TS_WIDGETS[prefix] === null) mountTurnstile(prefix);
+      else resetTurnstile(prefix);
+      setMsg(statusId, 'warn', 'Đang làm mới xác minh chống bot, vui lòng chờ 2–3 giây rồi bấm gửi lại.');
+    }
+    return false;
+  }
+
+  const btn = $(btnId);
+  const origLabel = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = PENDING_FILES[prefix].length ? 'Đang tải ảnh & gửi...' : 'Đang gửi...';
+
+  const ctrl = new AbortController();
+  const timeoutId = setTimeout(() => ctrl.abort(), 25000);
+
+  try {
+    const fd = new FormData();
+    fd.append('game', CONFIG.GAME_NAME);
+    fd.append('type', type);
+    fd.append('version', version);
+    fd.append('content', content);
+    fd.append('cf-turnstile-response', tsToken);
+    if (manualImg) fd.append('image_url', manualImg);
+    for (const item of PENDING_FILES[prefix]) {
+      fd.append('images', item.file, item.file.name || 'screenshot.webp');
+    }
+
+    const res = await fetch(CONFIG.WORKER_SUBMIT_URL, {
+      method: 'POST',
+      body: fd,
+      signal: ctrl.signal,
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) {
+      throw new Error(data.error || ('HTTP ' + res.status));
+    }
+
+    lastSubmitAt = Date.now();
+    setMsg(statusId, 'ok', 'Đã gửi thành công. Cảm ơn bạn!');
+    return true;
+  } catch (e) {
+    const reason = e.name === 'AbortError' ? 'quá thời gian chờ' : (e.message || 'lỗi mạng');
+    setMsg(statusId, 'err', `Gửi thất bại (${reason}), hãy bấm Sao chép để gửi qua Discord.`);
+    return false;
+  } finally {
+    clearTimeout(timeoutId);
+    resetTurnstile(prefix);
+    btn.disabled = false;
+    btn.textContent = origLabel;
+  }
 }
 
 async function loadData() {
@@ -332,7 +673,8 @@ async function loadData() {
     ALL_ROWS = [];
     for (const t of tables) {
       for (const [id, obj] of Object.entries(json[t])) {
-        ALL_ROWS.push({ table: t, id, en: obj.en || '', vi: obj.vi || '', hay: (t + ' ' + id + ' ' + (obj.en||'') + ' ' + (obj.vi||'')).toLowerCase() });
+        const raw = `${t} ${id} ${obj.en || ''} ${obj.vi || ''}`;
+        ALL_ROWS.push({ table: t, id, en: obj.en || '', vi: obj.vi || '', hay: stripAccents(raw) });
       }
     }
     $('load-status').textContent = `Sẵn sàng (${ALL_ROWS.length.toLocaleString('vi-VN')} câu).`;
@@ -343,21 +685,27 @@ async function loadData() {
 loadData();
 
 function renderSearch() {
-  const q = $('search-input').value.trim().toLowerCase();
+  const q = stripAccents($('search-input').value.trim());
   const tbl = $('table-filter').value;
   if (!q && !tbl) { $('search-results').innerHTML = ''; return; }
+  const pickedKeys = new Set(QUEUE.map(x => x.table + '::' + x.id));
   const matches = [];
+  let totalMatches = 0;
   for (let i = 0; i < ALL_ROWS.length; i++) {
     const r = ALL_ROWS[i];
+    if (pickedKeys.has(r.table + '::' + r.id)) continue;
     if (tbl && r.table !== tbl) continue;
     if (q && !r.hay.includes(q)) continue;
-    matches.push(r);
-    if (matches.length >= 30) break;
+    totalMatches++;
+    if (matches.length < 30) matches.push(r);
   }
   if (!matches.length) {
     $('search-results').innerHTML = '<div class="hint" style="padding:12px 0">Không tìm thấy câu nào khớp.</div>';
     return;
   }
+  const extraHint = totalMatches > 30
+    ? `<div class="hint" style="padding:10px 0">Đang hiện 30 / ${totalMatches.toLocaleString('vi-VN')} kết quả khớp — gõ cụ thể hơn để thu hẹp.</div>`
+    : '';
   $('search-results').innerHTML = matches.map((r, i) => `
     <div class="item">
       <div class="item-body">
@@ -367,41 +715,79 @@ function renderSearch() {
       </div>
       <button class="btn" data-add="${i}">Chọn</button>
     </div>
-  `).join('');
+  `).join('') + extraHint;
 
   $('search-results').querySelectorAll('[data-add]').forEach(btn => {
     btn.onclick = () => {
+      if (QUEUE.length >= CONFIG.MAX_QUEUE_ITEMS) {
+        setMsg('status-trans', 'warn', `Tối đa ${CONFIG.MAX_QUEUE_ITEMS} câu mỗi lần gửi để tránh bị cắt nội dung.`);
+        return;
+      }
       const r = matches[Number(btn.dataset.add)];
-      if (QUEUE.some(x => x.table === r.table && x.id === r.id)) return;
-      QUEUE.push({ table: r.table, id: r.id, en: r.en, vi: r.vi, suggest: '' });
-      renderQueue();
+      QUEUE.push({ table: r.table, id: r.id, en: r.en, vi: r.vi, tag: LINE_TAGS[0], suggest: '' });
+      saveQueue();
+      renderSearch();
+      renderQueue(true);
     };
   });
 }
 
 let timer;
-$('search-input').oninput = () => { clearTimeout(timer); timer = setTimeout(renderSearch, 180); };
+$('search-input').oninput = () => { clearTimeout(timer); timer = setTimeout(renderSearch, 160); };
 $('table-filter').onchange = renderSearch;
 
 $('btn-manual-add').onclick = () => {
-  QUEUE.push({ table: 'Tu_nhap', id: 'Cau_' + (QUEUE.length + 1), en: '', vi: '', suggest: '', manual: true });
-  renderQueue();
+  if (QUEUE.length >= CONFIG.MAX_QUEUE_ITEMS) {
+    setMsg('status-trans', 'warn', `Tối đa ${CONFIG.MAX_QUEUE_ITEMS} câu mỗi lần gửi.`);
+    return;
+  }
+  QUEUE.push({
+    table: 'Tu_nhap',
+    id: 'Cau_' + Date.now().toString(36),
+    en: '',
+    vi: '',
+    tag: LINE_TAGS[0],
+    suggest: '',
+    manual: true,
+  });
+  saveQueue();
+  renderQueue(true);
 };
 
-$('btn-clear-queue').onclick = () => { QUEUE = []; renderQueue(); };
+$('btn-clear-queue').onclick = () => {
+  QUEUE = [];
+  saveQueue();
+  renderSearch();
+  renderQueue(false);
+};
 
-function renderQueue() {
+function updateCharCounter() {
+  const el = $('char-counter');
+  if (!QUEUE.length) { el.textContent = ''; el.className = ''; return; }
+  const len = buildTransText().length;
+  el.textContent = `${len.toLocaleString('vi-VN')} / ${CONFIG.MAX_CONTENT_CHARS.toLocaleString('vi-VN')} ký tự`;
+  el.className = len > CONFIG.MAX_CONTENT_CHARS ? 'hint over' : 'hint';
+  el.style.marginTop = '0';
+}
+
+function renderQueue(focusLast = false) {
   $('q-count').textContent = `(${QUEUE.length})`;
   $('btn-clear-queue').classList.toggle('hidden', !QUEUE.length);
   if (!QUEUE.length) {
     $('queue-list').innerHTML = '<div class="hint">Chưa có câu nào. Tìm ở trên rồi bấm <strong>Chọn</strong> (có thể chọn nhiều câu cùng lúc).</div>';
+    updateCharCounter();
     return;
   }
   $('queue-list').innerHTML = QUEUE.map((q, i) => `
     <div class="q-item" data-qidx="${i}">
       <div class="q-top">
         <span class="item-id" style="margin:0">#${i + 1} · ${esc(q.table)} / ${esc(q.id)}</span>
-        <button class="btn-ghost del" data-rm="${i}">Xóa</button>
+        <div class="q-top-right">
+          <select class="q-tag-select" data-f="tag">
+            ${LINE_TAGS.map(t => `<option value="${esc(t)}" ${q.tag === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}
+          </select>
+          <button class="btn-ghost del" data-rm="${i}">Xóa</button>
+        </div>
       </div>
       ${q.manual
         ? `<input data-f="vi" placeholder="Câu hiện tại trong game..." value="${esc(q.vi)}">`
@@ -412,79 +798,97 @@ function renderQueue() {
   `).join('');
 
   $('queue-list').querySelectorAll('[data-rm]').forEach(b => {
-    b.onclick = () => { QUEUE.splice(Number(b.dataset.rm), 1); renderQueue(); };
+    b.onclick = () => {
+      QUEUE.splice(Number(b.dataset.rm), 1);
+      saveQueue();
+      renderSearch();
+      renderQueue(false);
+    };
   });
   $('queue-list').querySelectorAll('[data-f]').forEach(el => {
-    el.oninput = () => { QUEUE[Number(el.closest('[data-qidx]').dataset.qidx)][el.dataset.f] = el.value; };
+    const handler = () => {
+      QUEUE[Number(el.closest('[data-qidx]').dataset.qidx)][el.dataset.f] = el.value;
+      saveQueue();
+      updateCharCounter();
+    };
+    el.oninput = handler;
+    el.onchange = handler;
   });
+
+  updateCharCounter();
+  if (focusLast) {
+    const items = $('queue-list').querySelectorAll('.q-item');
+    const last = items[items.length - 1];
+    const focusEl = last?.querySelector('input[data-f="vi"]') || last?.querySelector('textarea[data-f="suggest"]');
+    if (focusEl) focusEl.focus();
+  }
 }
 
 function buildTransText() {
   return QUEUE.map((q, i) => [
-    `[${i + 1}] ${q.table} / ${q.id}`,
+    `[${i + 1}] (${q.tag || LINE_TAGS[0]}) ${q.table} / ${q.id}`,
     q.en ? `EN: ${q.en}` : null,
     `VI: ${q.vi}`,
-    `Sua: ${q.suggest || '(chua ghi)'}`,
+    `Đề xuất sửa: ${q.suggest || '(chưa ghi)'}`,
   ].filter(Boolean).join('\n')).join('\n\n---\n\n');
-}
-
-function setMsg(id, cls, text) {
-  const el = $(id);
-  el.className = 'msg ' + cls;
-  el.textContent = text;
-}
-
-async function submitForm({ type, version, content, image, statusId }) {
-  if (!CONFIG.GOOGLE_FORM_ACTION || !CONFIG.ENTRY_CONTENT) {
-    try { await navigator.clipboard.writeText(`[${CONFIG.GAME_NAME} | ${type} | ${version}]\n\n${content}${image ? '\n\nAnh: ' + image : ''}`); } catch {}
-    setMsg(statusId, 'warn', 'Chưa cấu hình Google Form — nội dung đã được sao chép vào bộ nhớ tạm.');
-    return false;
-  }
-  const fd = new URLSearchParams();
-  if (CONFIG.ENTRY_GAME) fd.append(CONFIG.ENTRY_GAME, CONFIG.GAME_NAME);
-  if (CONFIG.ENTRY_TYPE) fd.append(CONFIG.ENTRY_TYPE, type);
-  if (CONFIG.ENTRY_VERSION) fd.append(CONFIG.ENTRY_VERSION, version);
-  fd.append(CONFIG.ENTRY_CONTENT, content);
-  if (CONFIG.ENTRY_IMAGE && image) fd.append(CONFIG.ENTRY_IMAGE, image);
-  try {
-    await fetch(CONFIG.GOOGLE_FORM_ACTION, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: fd.toString(),
-    });
-    setMsg(statusId, 'ok', 'Đã gửi thành công. Cảm ơn bạn!');
-    return true;
-  } catch {
-    setMsg(statusId, 'err', 'Gửi thất bại, hãy bấm Sao chép để gửi thủ công.');
-    return false;
-  }
 }
 
 $('btn-send-trans').onclick = async () => {
   if (!QUEUE.length) return setMsg('status-trans', 'err', 'Chưa có câu nào trong danh sách.');
-  const ok = await submitForm({ type: 'Sua ban dich', version: $('t-version').value.trim(), content: buildTransText(), image: $('t-img').value.trim(), statusId: 'status-trans' });
-  if (ok) { QUEUE = []; renderQueue(); $('t-img').value = ''; }
+  const ok = await submitForm({
+    prefix: 't',
+    btnId: 'btn-send-trans',
+    type: 'Sửa bản dịch',
+    version: $('t-version').value.trim(),
+    content: buildTransText(),
+    statusId: 'status-trans',
+  });
+  if (ok) {
+    QUEUE = [];
+    saveQueue();
+    renderSearch();
+    renderQueue(false);
+    $('t-img').value = '';
+    PENDING_FILES.t.forEach(x => URL.revokeObjectURL(x.url));
+    PENDING_FILES.t = [];
+    renderPreviews('t');
+  }
 };
 
 $('btn-copy-trans').onclick = async () => {
   if (!QUEUE.length) return setMsg('status-trans', 'err', 'Chưa có câu nào.');
-  await navigator.clipboard.writeText(buildTransText());
-  setMsg('status-trans', 'ok', 'Đã sao chép.');
+  const img = $('t-img').value.trim();
+  const text = `[${CONFIG.GAME_NAME} | Sửa bản dịch | ${$('t-version').value.trim()}]\n${buildTransText()}${img ? '\nẢnh: ' + img : ''}`;
+  await copyTextSafe(text, 'status-trans');
 };
 
 $('btn-send-bug').onclick = async () => {
   const desc = $('b-desc').value.trim();
   if (!desc) return setMsg('status-bug', 'err', 'Vui lòng nhập mô tả lỗi.');
-  const ok = await submitForm({ type: $('b-type').value, version: $('b-version').value.trim(), content: desc, image: $('b-img').value.trim(), statusId: 'status-bug' });
-  if (ok) { $('b-desc').value = ''; $('b-img').value = ''; }
+  const ok = await submitForm({
+    prefix: 'b',
+    btnId: 'btn-send-bug',
+    type: $('b-type').value,
+    version: $('b-version').value.trim(),
+    content: desc,
+    statusId: 'status-bug',
+  });
+  if (ok) {
+    $('b-desc').value = '';
+    $('b-img').value = '';
+    PENDING_FILES.b.forEach(x => URL.revokeObjectURL(x.url));
+    PENDING_FILES.b = [];
+    renderPreviews('b');
+  }
 };
 
 $('btn-copy-bug').onclick = async () => {
-  const text = `[${CONFIG.GAME_NAME} | ${$('b-type').value} | ${$('b-version').value}]\n${$('b-desc').value}${ $('b-img').value ? '\nAnh: ' + $('b-img').value : '' }`;
-  await navigator.clipboard.writeText(text);
-  setMsg('status-bug', 'ok', 'Đã sao chép.');
+  const img = $('b-img').value.trim();
+  const text = `[${CONFIG.GAME_NAME} | ${$('b-type').value} | ${$('b-version').value.trim()}]\n${$('b-desc').value}${img ? '\nẢnh: ' + img : ''}`;
+  await copyTextSafe(text, 'status-bug');
 };
+
+renderQueue(false);
 </script>
 </body>
 </html>
