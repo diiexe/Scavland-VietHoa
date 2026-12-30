@@ -1,0 +1,44 @@
+========================================================================
+          HUONG DAN CAI DAT VIET HOA SCAVLAND (v3.0.0)
+          Thuc hien boi: Diiexe (https://github.com/diiexe)
+========================================================================
+
+- Ngay cap nhat:          30/12/2026
+- Phien ban ban dich:     v3.0.0
+- Phien ban game ho tro:  Steam v0.9.23
+
+[LUU Y - MIEN PHI 100%]
+- Ban dich chia se MIEN PHI 100% boi Diiexe (https://github.com/diiexe).
+  Neu ban phai tra tien de mua o bat ky dau thi ban da bi lua dao.
+- Ban dich lam bang AI cho muc dich ca nhan va chia se cong khai phi
+  thuong mai ("dung duoc thi dung, khong dung thi thoi").
+- Ban mod chi cai vao thu muc Mods\ScavlandVietHoa, KHONG sua file goc
+  hay file Save. Cung cap theo nguyen trang, khong bao hanh.
+
+------------------------------------------------------------------------
+1. CAI DAT TU DONG (KHUYEN DUNG)
+------------------------------------------------------------------------
+Buoc 1: Giai nen Scavland_VietHoa_v3.0.0.zip.
+Buoc 2: Chay "Cai_Dat_Viet_Hoa.bat", chon phim 1.
+        - Neu tu tim thay thu muc game: nhan Enter.
+        - Neu cai cho khac: nhap phim B de mo cua so chon file Scavland.exe,
+          hoac Copy & Dan duong dan thu muc chua Scavland.exe.
+        - Vi du: C:\Program Files (x86)\Steam\steamapps\common\Scavland
+        - Lay nhanh tren Steam: Chuot phai Scavland -> Manage (Quan ly)
+          -> Browse local files (Mo thu muc cai dat) -> Copy duong dan.
+Buoc 3: Mo game va choi.
+
+------------------------------------------------------------------------
+2. CAI DAT THU CONG
+------------------------------------------------------------------------
+Chep thu muc "files\Mods\ScavlandVietHoa" vao "<Thu muc game>\Mods\".
+
+------------------------------------------------------------------------
+3. GO BO (KHOI PHUC GAME GOC 100%)
+------------------------------------------------------------------------
+Chay "Go_Cai_Dat.bat" (hoac xoa thu muc "<Thu muc game>\Mods\ScavlandVietHoa").
+
+------------------------------------------------------------------------
+Ban quyen tro choi goc thuoc ve NoShadow / Lesser Evil.
+Thuc hien boi: Diiexe (https://github.com/diiexe)
+========================================================================
