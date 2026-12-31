@@ -5759,7 +5759,7 @@
     "brk_gun_gen_targetDown_C6AC": {
       "en": "Shouldn't have picked a fight with us, friend!",
       "ru": "Не надо было с нами связываться, дружок!",
-      "vi": "Gây sự với bọn tao là sai rồi, ông bạn!"
+      "vi": "Gây sự với bọn tao là dại rồi, anh bạn!"
     },
     "brk_gun_gen_targetDown_449C": {
       "en": "Shame we couldn't capture you <i>alive!</i>",
@@ -6784,7 +6784,7 @@
     "brk_mud_gen_neutral_PD2L_413D": {
       "en": "Mist... Mist give all...",
       "ru": "Туман... Туман даёт всё...",
-      "vi": "Sương Mù... Sương Mù ban hết..."
+      "vi": "Sương Mù... Sương Mù cho tất cả..."
     },
     "brk_mud_gen_neutral_AIR3_B587": {
       "en": "Corpses, corpses... Where are corpses...",
@@ -6794,7 +6794,7 @@
     "brk_mud_gen_neutral_P1Q5_9A48": {
       "en": "Fire corpse, make song...",
       "ru": "Труп огонь, делать песню...",
-      "vi": "Đốt xác, làm bài hát..."
+      "vi": "Đốt xác, hát bài ca..."
     },
     "brk_mud_gen_neutral_I5KH_274B": {
       "en": "Me want no attention... Away, away.",
@@ -6849,12 +6849,12 @@
     "brk_mud_gen_neutral_A443": {
       "en": "Air has feel good. Because Mist.",
       "ru": "Воздух хорошо чувствовать. Потому что Туман.",
-      "vi": "Không khí dễ chịu. Tại có Sương Mù."
+      "vi": "Không khí dễ chịu... Vì Sương Mù."
     },
     "brk_mud_gen_neutral_C264": {
       "en": "Why has <i>gun?</i> If <i>pointy stick?</i>",
       "ru": "Зачем <i>ружьё?</i> Если <i>острый палка?</i>",
-      "vi": "Cần gì <i>súng?</i> Có <i>gậy nhọn</i> rồi?"
+      "vi": "Cần gì <i>súng?</i> Đã có <i>gậy nhọn</i> mà?"
     },
     "brk_mud_gen_neutral_5F3B": {
       "en": "Make fire, go Lake, find corpse, find trinket...",
@@ -6904,7 +6904,7 @@
     "brk_mud_gen_heardNoise_1AEF": {
       "en": "Kill noise... No noise...",
       "ru": "Убить шум... Нет шум...",
-      "vi": "Giết cái tiếng... Cho im..."
+      "vi": "Giết thứ gây tiếng... Cho im..."
     },
     "brk_mud_gen_heardShot_8289": {
       "en": "Gun close...",
@@ -6939,7 +6939,7 @@
     "brk_mud_gen_foundBody_A374": {
       "en": "Friend is rest. Go to Mist.",
       "ru": "Друг отдыхать. Идти в Туман.",
-      "vi": "Bạn nghỉ rồi. Về với Sương Mù."
+      "vi": "Bạn yên nghỉ rồi. Về với Sương Mù."
     },
     "brk_mud_gen_foundBody_8071": {
       "en": "They kill us...",
@@ -6964,7 +6964,7 @@
     "brk_mud_gen_searching_A114": {
       "en": "Must make safe...",
       "ru": "Надо делать безопасно...",
-      "vi": "Phải giữ an toàn..."
+      "vi": "Phải dọn cho an toàn..."
     },
     "brk_mud_gen_searching_A0A4": {
       "en": "What danger here?",
@@ -7004,7 +7004,7 @@
     "brk_mud_gen_giveUp_172E": {
       "en": "Danger no close.",
       "ru": "Опасность не близко.",
-      "vi": "Nguy hiểm không gần đâu."
+      "vi": "Nguy hiểm còn xa."
     },
     "brk_mud_gen_firstHarm_0D1B": {
       "en": "Why do this?!",
@@ -7014,7 +7014,7 @@
     "brk_mud_gen_firstHarm_724F": {
       "en": "You no friend?",
       "ru": "Ты не друг?",
-      "vi": "Mày không phải bạn?"
+      "vi": "Mày không phải bạn à?"
     },
     "brk_mud_gen_firstHarm_9D49": {
       "en": "Careful. We bite also.",
@@ -7044,7 +7044,7 @@
     "brk_mud_gen_lowRep_D0C8": {
       "en": "No welcome! Die!",
       "ru": "Не рады! Умирать!",
-      "vi": "Không ai chào mày đâu! Chết đi!"
+      "vi": "Không chào đón mày đâu! Chết đi!"
     },
     "brk_mud_gen_lowRep_2270": {
       "en": "Turn, go back. This place not for you.",
@@ -7054,7 +7054,7 @@
     "brk_mud_gen_lowRep_DA9A": {
       "en": "No welcome here.",
       "ru": "Тут не рады.",
-      "vi": "Ở đây không ai chào mày đâu."
+      "vi": "Ở đây không chào đón mày đâu."
     },
     "brk_mud_gen_lowRep_072D": {
       "en": "Leave camp! You enemy of us.",
@@ -7089,7 +7089,7 @@
     "brk_mud_gen_highRep_0AFB": {
       "en": "Hello. You bring corpse?",
       "ru": "Привет. Ты принести труп?",
-      "vi": "Chào. Mày mang xác tới à?"
+      "vi": "Chào. Bạn mang xác tới à?"
     },
     "brk_mud_gen_highRep_D2B7": {
       "en": "Want join dance?",
@@ -7099,7 +7099,7 @@
     "brk_mud_gen_highRep_5092": {
       "en": "Scav-en-ger. You stay safe?",
       "ru": "Па-даль-щик. Ты быть целый?",
-      "vi": "Nhặt-phế-liệu. Mày vẫn khỏe?"
+      "vi": "Nhặt-phế-liệu. Bạn vẫn khỏe?"
     },
     "brk_mud_gen_highRep_CA33": {
       "en": "Bring many item? We trade, trade.",
@@ -7109,7 +7109,7 @@
     "brk_mud_gen_highRep_40C5": {
       "en": "You friend to Mudlark.",
       "ru": "Ты друг Мадларк.",
-      "vi": "Mày là bạn Dân Bùn Lầy."
+      "vi": "Bạn là bạn của Dân Bùn Lầy."
     },
     "brk_mud_gen_highRep_6CDA": {
       "en": "Be like Mudlark. Dance to Mist.",
@@ -7119,7 +7119,7 @@
     "brk_mud_gen_highRep_E936": {
       "en": "Mist is good. You no see?",
       "ru": "Туман хорошо. Ты не видеть?",
-      "vi": "Sương Mù tốt lắm. Mày không thấy à?"
+      "vi": "Sương Mù tốt lắm. Bạn không thấy à?"
     },
     "brk_mud_gen_highRep_97E4": {
       "en": "See dance! See song! Be here!",
@@ -7139,7 +7139,7 @@
     "brk_mud_gen_guard_A80B": {
       "en": "I make safe for friend.",
       "ru": "Я делать безопасно для друг.",
-      "vi": "Tao giữ an toàn cho bạn."
+      "vi": "Ta canh chừng cho bạn."
     },
     "brk_mud_gen_guard_F54E": {
       "en": "Monster no see, man gun no see.",
@@ -7149,7 +7149,7 @@
     "brk_mud_gen_guard_352D": {
       "en": "Lake make guard. We take care.",
       "ru": "Озеро стеречь. Мы беречь.",
-      "vi": "Hồ có canh gác. Ta trông chừng."
+      "vi": "Hồ có người canh. Ta trông chừng."
     },
     "brk_mud_gen_guard_18DD": {
       "en": "Wait and see. Danger come.",
@@ -7199,7 +7199,7 @@
     "brk_mud_gen_hunting_DC14": {
       "en": "Body hurt. Must make meat...",
       "ru": "Тело больно. Надо делать мясо...",
-      "vi": "Người đau. Phải kiếm thịt..."
+      "vi": "Thân đau. Phải kiếm thịt..."
     },
     "brk_mud_gen_hunting_4ECC": {
       "en": "It close... Must make hurt...",
@@ -7234,7 +7234,7 @@
     "brk_mud_gen_attackOutpost_7B35": {
       "en": "Man leave land!! It ours!",
       "ru": "Человек уходить земля!! Она наша!",
-      "vi": "Người cút khỏi đất!! Đất của bọn tao!"
+      "vi": "Cút khỏi đất!! Đất của bọn tao!"
     },
     "brk_mud_gen_attackOutpost_BC60": {
       "en": "Place now us! Run if can!",
@@ -7279,7 +7279,7 @@
     "brk_mud_gen_travelling_4FE3": {
       "en": "Land is hurt. People pain. They no dance.",
       "ru": "Земля больно. Люди боль. Они не танцевать.",
-      "vi": "Đất đau. Người đau. Họ không múa."
+      "vi": "Đất bệnh. Người đau. Họ không múa."
     },
     "brk_mud_gen_travelling_2762": {
       "en": "Must quick. No time lose.",
@@ -7309,7 +7309,7 @@
     "brk_mud_gen_combat_CO9T_D688": {
       "en": "Be death! We song!",
       "ru": "Стань смертью! Мы поём!",
-      "vi": "Chết đi! Ta hát!"
+      "vi": "Chết đi! Bọn tao hát!"
     },
     "brk_mud_gen_combat_RQ8D_2B45": {
       "en": "Back to Mist...!",
@@ -7324,7 +7324,7 @@
     "brk_mud_gen_combat_L20Z_27EC": {
       "en": "You burn, we dance...",
       "ru": "Ты горишь, мы танцуем...",
-      "vi": "Mày cháy, ta múa..."
+      "vi": "Mày cháy, bọn tao múa..."
     },
     "brk_mud_gen_combat_0C42": {
       "en": "You burn, you burn! You bleed, bleed!",
@@ -7354,12 +7354,12 @@
     "brk_mud_gen_combat_AAC9": {
       "en": "We give hurt! We make dead!",
       "ru": "Мы давать боль! Мы делать мёртвый!",
-      "vi": "Bọn tao cho mày đau! Bọn tao giết mày!"
+      "vi": "Bọn tao làm mày đau! Bọn tao giết mày!"
     },
     "brk_mud_gen_combat_F568": {
       "en": "We blade, we spear!",
       "ru": "Мы клинок, мы копьё!",
-      "vi": "Ta có dao, ta có giáo!"
+      "vi": "Bọn tao có dao, bọn tao có giáo!"
     },
     "brk_mud_gen_combat_95FF": {
       "en": "Rub dirt in eye! Make hurt!",
@@ -7414,12 +7414,12 @@
     "brk_mud_gen_spottedCreature_9085": {
       "en": "There hunt! There danger!",
       "ru": "Там охота! Там опасность!",
-      "vi": "Con mồi kia! Nguy hiểm kia!"
+      "vi": "Có con mồi! Nguy hiểm đấy!"
     },
     "brk_mud_gen_spottedCreature_00CF": {
       "en": "Thing is there!",
       "ru": "Тварь там!",
-      "vi": "Thứ đó ở kia!"
+      "vi": "Thứ gì kia kìa!"
     },
     "brk_mud_gen_spottedCreature_B2D1": {
       "en": "See hunt!",
@@ -7439,7 +7439,7 @@
     "brk_mud_gen_hurt_194C": {
       "en": "Pain good! Pain Mist!",
       "ru": "Боль хорошо! Боль Туман!",
-      "vi": "Đau là tốt! Đau là Sương Mù!"
+      "vi": "Đau tốt! Đau là Sương Mù!"
     },
     "brk_mud_gen_hurt_34D5": {
       "en": "Ah, hurt much!",
@@ -7454,17 +7454,17 @@
     "brk_mud_gen_hurt_A1D4": {
       "en": "Can hurt! Can kill!",
       "ru": "Мочь ранить! Мочь убить!",
-      "vi": "Còn đánh được! Còn giết được!"
+      "vi": "Đánh được! Giết được!"
     },
     "brk_mud_gen_hurt_9177": {
       "en": "Only flesh!",
       "ru": "Только мясо!",
-      "vi": "Chỉ là xác thịt!"
+      "vi": "Chỉ là thịt thôi!"
     },
     "brk_mud_gen_hurt_BDA4": {
       "en": "No more!",
       "ru": "Хватит!",
-      "vi": "Đừng nữa!"
+      "vi": "Thôi đủ rồi!"
     },
     "brk_mud_gen_hurt_A1BF": {
       "en": "Feel like fire!",
@@ -7489,7 +7489,7 @@
     "brk_mud_gen_charge_999E": {
       "en": "We stab, get flesh! Make blood!",
       "ru": "Мы колоть, брать мясо! Делать кровь!",
-      "vi": "Đâm đi, xé thịt! Cho đổ máu!"
+      "vi": "Đâm! Lấy thịt! Cho đổ máu!"
     },
     "brk_mud_gen_charge_99AF": {
       "en": "NOW! Blood be <i>rain!</i>",
@@ -7504,7 +7504,7 @@
     "brk_mud_gen_fleeing_20DC": {
       "en": "Be back!! They strong!",
       "ru": "Назад!! Они сильный!",
-      "vi": "Sẽ quay lại!! Chúng mạnh quá!"
+      "vi": "Rồi quay lại!! Chúng mạnh lắm!"
     },
     "brk_mud_gen_fleeing_4219": {
       "en": "We go now! They too much!",
@@ -7534,7 +7534,7 @@
     "brk_mud_gen_allyDown_00C5": {
       "en": "Got friend! Friend die!",
       "ru": "Был друг! Друг умирать!",
-      "vi": "Bạn mình trúng rồi! Bạn chết!"
+      "vi": "Bạn mình trúng rồi! Nó chết!"
     },
     "brk_mud_gen_allyDown_5752": {
       "en": "They send friend Mist!",
@@ -7544,7 +7544,7 @@
     "brk_mud_gen_allyDown_C3F4": {
       "en": "No... One dead, no song!",
       "ru": "Нет... Один мёртвый, нет песня!",
-      "vi": "Không... Một người chết, không bài hát!"
+      "vi": "Không... Một người chết, không có bài hát nào!"
     },
     "brk_mud_gen_targetDown_CEA0": {
       "en": "Another one for Lake.",
@@ -7569,7 +7569,7 @@
     "brk_mud_gen_targetDown_8180": {
       "en": "Try tell you... I make pain...",
       "ru": "Пробовать говорить ты... Я делать боль...",
-      "vi": "Cố bảo mày rồi... Tao làm mày đau..."
+      "vi": "Đã bảo mày rồi... Tao làm mày đau..."
     },
     "brk_mud_gen_dying_0F44": {
       "en": "M-Mist... Coming... Down...",
@@ -7589,7 +7589,7 @@
     "brk_mud_gen_dying_C84B": {
       "en": "It good thing... Pass on...",
       "ru": "Это хорошо... Уходить дальше...",
-      "vi": "Chuyện tốt lành... Ra đi thôi..."
+      "vi": "Tốt lành... Ra đi thôi..."
     },
     "brk_mud_gen_dying_53F6": {
       "en": "Why... S-scared?... No sh-should be...",
@@ -7884,7 +7884,7 @@
     "brk_pal_gen_lowRep_9E72": {
       "en": "Don't test my patience. Leave. <i>Now.</i>",
       "ru": "Не испытывай моё терпение. Уходи. <i>Сейчас же.</i>",
-      "vi": "Đừng có thử sức chịu đựng của tao. Biến. <i>Ngay.</i>"
+      "vi": "Đừng có thử lòng kiên nhẫn của tao. Biến. <i>Ngay.</i>"
     },
     "brk_pal_gen_lowRep_A014": {
       "en": "You got some balls, showing up around here.",
@@ -16184,7 +16184,7 @@
     "24_Gavron_v1_Talk_8DPX": {
       "en": "We don't have friends. But colleagues... Yeah.",
       "ru": "У нас нет друзей. Но коллеги... Да.",
-      "vi": "Bọn tôi chẳng có bạn bè. Nhưng đồng nghiệp thì... Ừ."
+      "vi": "Bọn tao chẳng có bạn bè. Nhưng đồng nghiệp thì... Ừ."
     },
     "24_Gavron_v1_Talk_4N6Y": {
       "en": "Mudlark together, no die. You... Should care more \"colleagues\".",
@@ -16254,7 +16254,7 @@
     "24_Gavron_v1_Talk_About_Gunners_86VH": {
       "en": "Not yet... Deal, we try out. See if work. But soon... Mudlark made... Gunner sell... To West... The Dola, the slums.",
       "ru": "Пока нет... Сделку пробуем. Смотрим, работает ли. Но скоро... Мадларк делает... Ганнер продаёт... На Запад... В Долу, трущобы.",
-      "vi": "Chưa... Giao kèo, đang thử. Xem ổn không. Nhưng sớm thôi... Dân Bùn Lầy chế... Xạ Thủ bán... Sang Phương Tây... Làng Dola, khu ổ chuột."
+      "vi": "Chưa... Giao kèo, đang thử. Xem ổn không. Nhưng sớm thôi... Dân Bùn Lầy chế... Xạ Thủ bán... Sang Phương Tây... Khu Dola, khu ổ chuột."
     },
     "24_Gavron_v1_Talk_About_Gunners_SLX5": {
       "en": "Where Commonfolk want escape. We give...",
@@ -16269,7 +16269,7 @@
     "24_Gavron_v1_Talk_About_Gunners_8HH4": {
       "en": "Not to us. All others, more aggressive. Palatines. Acolytes. Call us when need, but... When not need... Treat like dirt.",
       "ru": "Не с нами. Все остальные агрессивнее. Палатины. Аколиты. Зовут, когда нужны, но... Когда не нужны... Обращаются как с грязью.",
-      "vi": "Không với bọn tao. Đám khác, hung hãn hơn. Vệ Binh. Tín Đồ. Cần thì gọi, nhưng... Hết cần... Coi như rác."
+      "vi": "Với bọn tao thì không. Đám khác hung hãn hơn. Vệ Binh. Tín Đồ. Cần thì gọi, nhưng... Hết cần... Coi như rác."
     },
     "24_Gavron_v1_Talk_About_Gunners_2V8K": {
       "en": "Gunner... All business. Make good promise.",
@@ -16284,7 +16284,7 @@
     "24_Gavron_v1_TheDeadZone_OC33": {
       "en": "What want see? Can give many drug, drug for belly full, drug for lose mind, or for sleep good. If more cash, drug for see beautiful woman. Touch in mind. Get feel down there. What want?",
       "ru": "Что хочет видеть? Могу дать много дурь, дурь для сытый живот, дурь для терять рассудок, или для спать хорошо. Если больше деньги, дурь для видеть красивая женщина. Трогает в разум. Чувствовать там внизу. Что хочет?",
-      "vi": "Muốn thấy gì? Có nhiều thuốc: thuốc no bụng, thuốc mất trí, hay thuốc ngủ ngon. Thêm tiền thì có thuốc thấy gái đẹp. Chạm trong đầu. Phê tận chỗ dưới. Muốn gì?"
+      "vi": "Muốn thấy gì? Có nhiều thuốc: thuốc no bụng, thuốc mất trí, hay thuốc ngủ ngon. Thêm tiền thì có thuốc thấy gái đẹp. Chạm vào đầu óc. Phê tận chỗ dưới. Muốn gì?"
     },
     "24_Gavron_v1_TheDeadZone_0K7U": {
       "en": "I need to see the Great Trains again... So I can find them.",
@@ -16294,7 +16294,7 @@
     "24_Gavron_v1_TheDeadZone_FY3B": {
       "en": "Find Great Trains? So need have vision drug... I see. <i>Vision drug</i> much money, difficult make. And train vision special, not normal vision; is Mist vision.",
       "ru": "Найти Великие Поезда? Тогда нужна дурь для видения... Понятно. <i>Дурь для видения</i> много деньги, трудно делать. И видение поезд особое, не обычное видение; это видение Туман.",
-      "vi": "Tìm Những Chuyến Tàu Vĩ Đại? Vậy cần thuốc ảo giác... Hiểu rồi. <i>Thuốc ảo giác</i> đắt lắm, khó chế. Mà ảo giác tàu đặc biệt, không phải ảo giác thường; là ảo giác Sương Mù."
+      "vi": "Tìm Những Chuyến Tàu Vĩ Đại? Vậy cần thuốc ảo giác... Hiểu rồi. <i>Thuốc ảo giác</i> đắt lắm, khó chế. Mà thấy tàu thì đặc biệt, không phải ảo giác thường; là ảo giác Sương Mù."
     },
     "24_Gavron_v1_TheDeadZone_I5C7": {
       "en": "Marko talked of a vision-inducing drug. I need to see the Great Trains.",
@@ -16304,7 +16304,7 @@
     "24_Gavron_v1_TheDeadZone_S2MW": {
       "en": "Drunk man no trust, no sell again. But vision train, you say... More special drug for vision, more <i>more</i> special drug for train vision. Is thing of Mist, the train. Hard for you try see.",
       "ru": "Пьяный человек не доверять, не продавать снова. Но видение поезд, ты говоришь... Более особая дурь для видения, <i>более более</i> особая дурь для видения поезд. Это вещь Туман, поезд. Трудно для ты пытаться видеть.",
-      "vi": "Gã say rượu không tin được, không bán nữa. Nhưng ảo giác tàu, mày nói... Thuốc ảo giác thì phải đặc biệt hơn, thuốc thấy tàu thì phải <i>đặc biệt hơn nữa</i>. Tàu là thứ của Sương Mù. Mày khó mà thấy."
+      "vi": "Gã say rượu không tin được, không bán nữa. Nhưng thấy tàu, mày nói... Thuốc ảo giác thì phải đặc biệt hơn, thuốc thấy tàu thì phải <i>đặc biệt hơn nữa</i>. Tàu là thứ của Sương Mù. Mày khó mà thấy."
     },
     "24_Gavron_v1_TheDeadZone_33NQ": {
       "en": "But can make... Need ingredient. Special thing no safe, very rare, very danger to get. If you get, we make drug.",
@@ -16489,7 +16489,7 @@
     "24_Gavron_v1_JustProcedure_Quest_Talk_JDWF": {
       "en": "No... Don't think don't fight. Careful. Stay away. Or else.",
       "ru": "Нет... Не думай, что мы не будем драться. Осторожно. Держись подальше. Иначе.",
-      "vi": "Không... Đừng tưởng không đánh. Cẩn thận. Tránh xa ra. Không thì biết tay."
+      "vi": "Không... Đừng tưởng bọn tao không đánh. Cẩn thận. Tránh xa ra. Không thì biết tay."
     },
     "24_Gavron_v1_JustProcedure_Quest_Talk_1GSE": {
       "en": "I don't need this shit...",
@@ -16549,17 +16549,17 @@
     "24_Gavron_v1_GetRandomTradeStart_6NIE": {
       "en": "Want to trade.",
       "ru": "Хочу поторговать.",
-      "vi": "Muốn trao đổi đồ."
+      "vi": "Muốn đổi chác."
     },
     "24_Gavron_v1_GetRandomTradeStart_NUAK": {
       "en": "Let's trade.",
       "ru": "Давай поторгуем.",
-      "vi": "Trao đổi đi."
+      "vi": "Đổi chác đi."
     },
     "24_Gavron_v1_GetRandomTradeMessage_N05W": {
       "en": "Scavs always trade.",
       "ru": "Мусорщики всегда торгуют.",
-      "vi": "Dân nhặt rác lúc nào cũng đổi chác."
+      "vi": "Dân Bùn Lầy lúc nào cũng đổi chác."
     },
     "24_Gavron_v1_GetRandomTradeMessage_IK05": {
       "en": "See what have.",
@@ -16639,7 +16639,7 @@
     "24_Gavron_Jobs_v1_GetJobsMessage_A4JN": {
       "en": "Need something from a Vulture?",
       "ru": "Нужно что-то от Стервятника?",
-      "vi": "Có cần Kền Kền làm gì không?"
+      "vi": "Có cần gì ở Kền Kền không?"
     },
     "24_Gavron_Jobs_v1_GetJobsMessage_B8WK": {
       "en": "Got any Vulture work?",
@@ -16654,12 +16654,12 @@
     "24_Gavron_Jobs_v1_SupplyRunStart_D7YM": {
       "en": "Need mutant parts. Make sing dance with flesh. You find?",
       "ru": "Нужны части мутантов. Заставить плоть петь, танцевать. Ты найти?",
-      "vi": "Cần bộ phận dị biến. Bắt thịt hát múa. Mày tìm được không?"
+      "vi": "Cần bộ phận quái vật. Bắt thịt hát múa. Mày kiếm được không?"
     },
     "24_Gavron_Jobs_v1_SupplyRunStart_E3VL": {
       "en": "You get mutant piece for Gavron. You rip flesh and give. I glad. You pay. Good?",
       "ru": "Ты достать кусок мутанта для Гаврона. Ты оторвать плоть и дать. Гаврон рад. Гаврон платить тебе. Хорошо?",
-      "vi": "Mày kiếm mảnh dị biến cho Gavron. Xé thịt đưa đây. Tao vui. Trả tiền mày. Được không?"
+      "vi": "Mày kiếm mảnh quái vật cho Gavron. Xé thịt đưa đây. Tao vui. Trả tiền mày. Được không?"
     },
     "24_Gavron_Jobs_v1_SupplyRunComplete_F6TR": {
       "en": "Good, very parts, blood, flesh. We sing.",
@@ -16689,7 +16689,7 @@
     "24_Gavron_Jobs_v1_GetNoQuestsAvailable_L7WS": {
       "en": "No work. Fast leave.",
       "ru": "Работы нет. Быстро уходи.",
-      "vi": "Không việc. Biến nhanh."
+      "vi": "Hết việc. Biến nhanh."
     },
     "24_Gavron_Jobs_v1_SupplyRun_Show_M4HK": {
       "en": "I'll get what you need.",
@@ -18133,17 +18133,17 @@
     "03_Ilya_v1_CorpseBearers_GetFriendsMessage_V3JL": {
       "en": "...You can be friend of Mudlarks if want... Vulture...",
       "ru": "...Ты можешь быть другом Мадларков, если хочешь... Стервятник...",
-      "vi": "...Muốn thì anh làm bạn với Dân Bùn Lầy được... Kền Kền..."
+      "vi": "...Muốn thì anh làm bạn với Dân Bùn Lầy cũng được... Kền Kền..."
     },
     "03_Ilya_v1_CorpseBearers_GetFriendsMessage_FW8K": {
       "en": "...You friend of Mudlarks, yes? We see again, Rodion?",
       "ru": "...Ты друг Мадларков, да? Мы ещё увидимся, Родион?",
-      "vi": "...Anh là bạn Dân Bùn Lầy, phải không? Mình còn gặp lại, Rodion?"
+      "vi": "...Anh là bạn của Dân Bùn Lầy, phải không? Ta còn gặp lại, Rodion?"
     },
     "03_Ilya_v1_Talk_About_Mudlarks_ND2O": {
       "en": "\"Drugs\"... Improve... Yes. We see more, with the Herb... Eyes open, Mist come in. Whole world is one thing. Fields and fields of Mist.",
       "ru": "«Наркотики»... Улучшают... Да. Мы больше видим с Травой... Глаза открыты, Туман входит. Весь мир — одна вещь. Поля и поля Тумана.",
-      "vi": "\"Thuốc\"... Đỡ hơn... Ừ. Có Thảo Dược, bọn tôi thấy nhiều hơn... Mắt mở ra, Sương Mù tràn vào. Cả thế giới là một thứ. Đồng, rồi lại đồng Sương Mù."
+      "vi": "\"Thuốc\"... Đỡ hơn... Ừ. Có Thảo Dược, bọn tôi thấy nhiều hơn... Mắt mở ra, Sương Mù tràn vào. Cả thế giới là một thứ. Cánh đồng này tới cánh đồng khác, toàn Sương Mù."
     },
     "03_Ilya_v1_Talk_INLJ": {
       "en": "About family... Nice see interest. Not many ask Ilya...",
@@ -18178,7 +18178,7 @@
     "03_Ilya_v1_Talk_About_Mudlarks_NOVE": {
       "en": "But Mist not understood; is life; life consume death – it's all cycle. Only Mudlark know this.",
       "ru": "Но Туман не понят; это жизнь; жизнь ест смерть — всё цикл. Только Мадларк знает.",
-      "vi": "Nhưng họ không hiểu Sương Mù; là sự sống; sự sống nuốt cái chết – tất cả là Vòng Tuần Hoàn. Chỉ Dân Bùn Lầy biết."
+      "vi": "Nhưng Sương Mù không ai hiểu; nó là sự sống; sự sống nuốt cái chết – tất cả là Vòng Tuần Hoàn. Chỉ Dân Bùn Lầy biết."
     },
     "03_Ilya_v1_Talk_About_Mudlarks_2WOK": {
       "en": "But need corpses always. Throw in Lake, get paid, make totem, dance. Talk to Mist.",
@@ -18228,7 +18228,7 @@
     "03_Ilya_v1_Talk_About_Mudlarks_LQI1": {
       "en": "Go against... We no believe Church. Us... Not friends. I wish friends...",
       "ru": "Против... Мы не верим Церкви. Мы... Не друзья. Я хочу друзей...",
-      "vi": "Đi ngược... Bọn tôi không tin Giáo Hội. Bọn tôi... Không phải bạn. Tôi muốn có bạn..."
+      "vi": "Chống lại... Bọn tôi không tin Giáo Hội. Bọn tôi... Không phải bạn. Tôi muốn có bạn..."
     },
     "03_Ilya_v1_Talk_About_Corpses_S8S8": {
       "en": "Go talk? Maybe good?",
@@ -18393,7 +18393,7 @@
     "03_Ilya_v1_CorpseBearers_GetFriendsHelpMessage_MD8N": {
       "en": "Rodion... Friend... Where you?",
       "ru": "Родион... Друг... Где ты?",
-      "vi": "Rodion... Bạn ơi... Anh đâu rồi?"
+      "vi": "Rodion... Bạn của Ilya... Anh đâu rồi?"
     },
     "03_Ilya_v1_Talk_9EWE": {
       "en": "Rodion... Thanks tell. I'm Ilya. Happy meet.",
@@ -18468,7 +18468,7 @@
     "03_Ilya_v1_Quest_Completed_F4O0": {
       "en": "That Vulture there, with bodies. He muttering. Crazy about something. Maybe he need help? Maybe you get big job if ask... So? Go talk.",
       "ru": "Тот Стервятник там, у тел. Он бормочет. Сходит с ума из-за чего-то. Может, ему нужна помощь? Может, получишь большую работу, если спросишь... Ну? Иди поговори.",
-      "vi": "Tay Kền Kền đằng kia, chỗ mấy cái xác. Hắn lẩm bẩm mãi. Như phát điên vì chuyện gì đó. Biết đâu hắn cần giúp? Biết đâu anh kiếm được mối lớn nếu hỏi... Sao? Ra nói chuyện đi."
+      "vi": "Gã Kền Kền đằng kia, chỗ mấy cái xác. Hắn lẩm bẩm mãi. Như phát điên vì chuyện gì đó. Biết đâu hắn cần giúp? Biết đâu anh kiếm được mối lớn nếu hỏi... Sao? Ra nói chuyện đi."
     },
     "03_Ilya_v1_Scavengers_Questioning_DLPD": {
       "en": "The guy? Not from here, big gun, from West? Ilya was at Dola, saw soldiers there, shooting, blocking road.",
@@ -18518,7 +18518,7 @@
     "03_Ilya_v1_Talk_About_Mudlarks_S9OB": {
       "en": "We use the Herb... Make Herb and berries and mushrooms. It open mind... Lets see all.",
       "ru": "Мы используем Траву... Делаем Траву из ягод и грибов. Она открывает разум... Даёт видеть всё.",
-      "vi": "Bọn tôi dùng Thảo Dược... Trộn Thảo Dược với quả mọng và nấm. Nó mở tâm trí... Cho thấy tất cả."
+      "vi": "Bọn tôi dùng Thảo Dược... Làm Thảo Dược từ quả mọng với nấm. Nó mở tâm trí... Cho thấy tất cả."
     },
     "03_Ilya_v1_Scavengers_Questioning_H17L": {
       "en": "Western... Yes. Ilya know. Was at Dola. They are there... Tried block way... But Ilya get through.",
@@ -18528,17 +18528,17 @@
     "03_Ilya_v1_Talk_About_Mudlarks_YFOZ": {
       "en": "Whole world is one thing. Balls of lightning and death... Fields of Mist and living.",
       "ru": "Весь мир — одна вещь. Шары молнии и смерти... Поля Тумана и жизни.",
-      "vi": "Cả thế giới là một. Những quả cầu sét với cái chết... Những cánh đồng Sương Mù với sự sống."
+      "vi": "Cả thế giới là một. Cầu sét với chết chóc... Đồng Sương Mù với sự sống."
     },
     "03_Ilya_v1_Talk_T364": {
       "en": "Yes, been Mudlark not long... Mist in me, still young. But know, other Mudlarks, they too talk. Vulture not listen.",
       "ru": "Да, я Мадларк недавно... Туман во мне ещё молодой. Но знай, другие Мадларки тоже говорят. Стервятник не слушает.",
-      "vi": "Ừ, làm Dân Bùn Lầy chưa lâu... Sương Mù trong người, vẫn còn non. Nhưng biết không, Dân Bùn Lầy khác, họ cũng nói. Kền Kền không nghe thôi."
+      "vi": "Ừ, mới làm Dân Bùn Lầy chưa lâu... Sương Mù trong tôi còn non. Nhưng mà biết không, mấy Dân Bùn Lầy khác, họ cũng nói đấy. Kền Kền thì chẳng nghe."
     },
     "03_Ilya_Jobs_v1_Collection_Show_972J": {
       "en": "Yes, thank you... Please find.",
       "ru": "Да, спасибо... Пожалуйста, найди.",
-      "vi": "Ừ, cảm ơn anh... Tìm giúp nhé."
+      "vi": "Ừ, cảm ơn cậu... Tìm giúp nhé."
     },
     "03_Ilya_v1_CorpseBearers_GetRandomTradeStart_CH4R": {
       "en": "Yes, trade, like Vultures do...",
@@ -18548,7 +18548,7 @@
     "03_Ilya_v1_Talk_4C7H": {
       "en": "Yes, we carry here. But, why you seek?",
       "ru": "Да, мы носим сюда. Но почему ты ищешь?",
-      "vi": "Ừ, bọn tôi khiêng về đây. Mà, sao anh tìm?"
+      "vi": "Ừ, bọn tôi khiêng về đây. Mà sao cậu hỏi?"
     },
     "03_Ilya_v1_Talk_Q2QG": {
       "en": "Yes. Throw corpse in Lake. Make no Mist.",
@@ -18563,22 +18563,22 @@
     "03_Ilya_Jobs_v1_MutantExterminationComplete_UWQO": {
       "en": "You do good! Ilya happy... Take this.",
       "ru": "Ты сделал хорошо! Илья рад... Возьми это.",
-      "vi": "Anh làm tốt lắm! Ilya vui... Cầm lấy đi."
+      "vi": "Cậu làm tốt lắm! Ilya vui... Cầm lấy đi."
     },
     "03_Ilya_Jobs_v1_GetNoQuestsAvailable_OL9S": {
       "en": "You have ask, but I don't know... Got nothing...",
       "ru": "У тебя вопрос, но я не знаю... Ничего нет...",
-      "vi": "Anh có hỏi, nhưng tôi không biết... Hết việc rồi..."
+      "vi": "Cậu có hỏi, nhưng tôi không biết... Chẳng còn gì cả..."
     },
     "03_Ilya_v1_Talk_About_Mudlarks_8SG8": {
       "en": "You mean... How live? They give food, pay... For carry corpse. Acolytes because of Cemetery. Palatines because safety. Even Mechanists...",
       "ru": "Ты про... Как жить? Они дают еду, платят... За перенос тел. Аколиты из-за Кладбища. Палатины из-за безопасности. Даже Механисты...",
-      "vi": "Ý anh là... Sống sao hả? Họ cho đồ ăn, trả công... Để khiêng xác. Tín Đồ vì Nghĩa Trang. Vệ Binh vì an toàn. Cả Thợ Máy nữa..."
+      "vi": "Ý cậu là... Sống sao hả? Họ cho đồ ăn, trả công... Để khiêng xác. Tín Đồ vì Nghĩa Trang. Vệ Binh vì an toàn. Cả Thợ Máy nữa..."
     },
     "03_Ilya_v1_Quest_Completed_65SK": {
       "en": "You too...",
       "ru": "Ты тоже...",
-      "vi": "Anh cũng vậy..."
+      "vi": "Cậu cũng vậy..."
     },
     "03_Ilya_v1_Talk_OIHF": {
       "en": "... It's Rodion.",
@@ -18598,12 +18598,12 @@
     "03_Ilya_v1_Scavengers_EMYV": {
       "en": "(My head...) Ugh... Who...",
       "ru": "(Моя голова...) Ух... Кто...",
-      "vi": "(Đầu tôi...) Ưgh... Ai đấy..."
+      "vi": "(Đầu tôi...) Ư... Ai đấy..."
     },
     "03_Ilya_v1_CorpseBearers_QuestUpdate_S48F": {
       "en": "A Palatine boy, already drawing in Mist.",
       "ru": "Молодой Палатин, уже притягивает Туман.",
-      "vi": "Một cậu lính Vệ Binh, bắt đầu kéo Sương Mù tới rồi."
+      "vi": "Một cậu lính Vệ Binh, đã kéo Sương Mù tới rồi."
     },
     "03_Ilya_v1_Talk_About_Corpses_NF6Y": {
       "en": "About something else.",
@@ -18648,7 +18648,7 @@
     "03_Ilya_v1_Talk_About_Corpses_QMV7": {
       "en": "Don't you ever take their armor or weapons for yourselves?",
       "ru": "Вы никогда не забираете их броню или оружие себе?",
-      "vi": "Mấy người chẳng bao giờ lấy giáp hay súng của bọn chúng dùng à?"
+      "vi": "Mấy người không bao giờ lấy giáp hay vũ khí của chúng dùng à?"
     },
     "03_Ilya_Jobs_v1_MutantExtermination_Complete_JT93": {
       "en": "Glad to help anytime.",
@@ -31753,7 +31753,7 @@
     "11_Petar_v1_Talk_DAI5": {
       "en": "Thankfully some Acolytes saved my sorry skin a couple times before. Tho they gotta believe in \"God\" to do anything decent, so fuck them too.",
       "ru": "К счастью, Аколиты пару раз спасали мою жалкую шкуру. Хотя им надо верить в «Бога», чтобы сделать хоть что-то приличное, так что и они пусть идут нахрен.",
-      "vi": "May mà mấy người bên Tín Đồ cứu cái mạng cùi của tao vài lần rồi. Dù tụi nó cứ phải tin vào \"Chúa\" mới chịu làm việc tử tế, nên địt mẹ tụi nó luôn."
+      "vi": "May mà mấy tay Tín Đồ cứu cái mạng cùi của tao vài lần rồi đấy. Mà tụi nó phải tin vào \"Chúa\" mới chịu làm việc tử tế, nên địt mẹ tụi nó luôn."
     },
     "11_Petar_v1_Talk_DMQB": {
       "en": "You <i>should</i> care, dumbass. Ain't that part of your trade? Huh? Knowin' how shit <i>works,</i> so you can carefully <i>sidestep</i> it like any other cowardly Vulture?",
@@ -31778,7 +31778,7 @@
     "11_Petar_v1_Talk_K8QT": {
       "en": "I also sell info. Don't look it, but I'm <i>smart.</i> Only, not everyone's interested in the info that'll save their lives. That a good answer, asshole?",
       "ru": "Я еще и продаю информацию. Не скажешь, но я <i>умный.</i> Просто не всем интересны сведения, которые могут спасти им жизнь. Нормальный ответ, мудак?",
-      "vi": "Tao còn bán tin tức nữa. Nhìn mặt thì đéo giống đâu, nhưng tao <i>khôn lắm.</i> Chỉ có điều đéo phải ai cũng chịu mua thông tin cứu mạng mình. Trả lời thế đủ chưa, thằng óc cặc?"
+      "vi": "Tao còn bán tin tức nữa. Nhìn mặt thì đéo giống đâu, nhưng tao <i>khôn lắm.</i> Chỉ có điều chẳng mấy ai quan tâm tới thứ tin tức cứu mạng mình. Trả lời thế đủ chưa, thằng óc cặc?"
     },
     "11_Petar_v1_Talk_KHXQ": {
       "en": "What do you think, idiot. <i>Information!</i> On all these different groups fightin' for power in this shithole; on Mutants, too. And it's cheap if you want it.",
@@ -31878,7 +31878,7 @@
     "11_Petar_Jobs_v1_GetNoQuestsAvailable_K2PF": {
       "en": "Well well, asking the bum for a job, are we. Sorry, but I got nothin', pal.",
       "ru": "Надо же, просишь работу у бомжа. Извини, но ничего нет, приятель.",
-      "vi": "Chà chà, đi hỏi xin việc thằng ăn mày cơ đấy. Tiếc quá, tao đéo có việc gì đâu, ông bạn."
+      "vi": "Chà chà, đi xin việc thằng ăn mày cơ đấy. Xin lỗi nhé, tao chẳng có việc gì đâu, anh bạn."
     },
     "11_Petar_Jobs_v1_SupplyRun_Show_M4HK": {
       "en": "I'll get that for you.",
@@ -33985,7 +33985,7 @@
     "Hostage.Mudlark.ShotByPlayer.2": {
       "en": "Me friend! FRIEND!",
       "ru": "Я друг! ДРУГ!",
-      "vi": "Tao bạn! BẠN!"
+      "vi": "Tao là bạn! BẠN ĐẤY!"
     },
     "Hostage.Mudlark.Outside.1": {
       "en": "Sky! Good sky!",
@@ -44981,7 +44981,7 @@
     "02_Volodymyr_v1_WhiteHeat_60I1": {
       "en": "Thought you had a backbone when you showed up. Turns out you're just slow. But hey, if you can't do it, you can't do it.",
       "ru": "Когда ты явился, я думал, у тебя есть хребет. Оказалось, ты просто тормоз. Но если не можешь — значит, не можешь.",
-      "vi": "Lúc mày mới mò tới tao cứ tưởng mày có gan. Hóa ra chỉ là thằng chậm chạp. Nhưng thôi, không làm nổi thì đành chịu."
+      "vi": "Lúc mày mới mò tới tao cứ tưởng mày có gan. Hóa ra mày chỉ là đồ chậm chạp. Nhưng thôi, không làm nổi thì đành chịu."
     },
     "02_Volodymyr_v1_WhiteHeat_DGAS": {
       "en": "Now it's a matter of time before they try to gain ranks by telling on <i>our business.</i> And even if they don't squeal, we have to <i>set an example.</i> You can help take care of all that, and you'll curry favor with us. Trading, taking other jobs. How 'bout it?",
@@ -45236,7 +45236,7 @@
     "02_Volodymyr_v1_Talk_About_Standoff_0PCH": {
       "en": "We hit their patrols a couple times, they never counter-attacked. So we're moving to the Factories where our squads won't lose their minds with boredom. Unlike those <i>cunts</i> with the War-time uniforms, we don't gear up just to look tough. We <i>need</i> combat.",
       "ru": "Мы пару раз ударили по их патрулям, а они ни разу не контратаковали. Так что мы переезжаем на Заводы, где наши отряды не сойдут с ума от скуки. В отличие от этих <i>ублюдков</i> в военной форме времён Войны, мы не обвешиваемся снаряжением, чтобы просто выглядеть крутыми. Нам <i>нужен</i> бой.",
-      "vi": "Bọn tao úp sọt đội tuần tra của chúng mấy lần rồi, chúng chẳng bao giờ phản công. Nên bọn tao chuyển sang Khu Nhà Máy để anh em đỡ phát điên vì chán. Khác với lũ <i>mặt lồn</i> mặc quân phục thời chiến kia, bọn tao không lên đồ chỉ để làm màu. Bọn tao <i>cần</i> thực chiến."
+      "vi": "Bọn tao úp sọt đội tuần tra của chúng mấy lần rồi, chúng chẳng bao giờ phản công. Nên bọn tao chuyển sang Khu Nhà Máy để các đội khỏi phát điên vì chán. Khác với lũ <i>mặt lồn</i> mặc quân phục thời chiến kia, bọn tao không mang giáp chỉ để làm màu. Bọn tao <i>cần</i> thực chiến."
     },
     "02_Volodymyr_v1_Talk_About_Standoff_GJRZ": {
       "en": "What if the Palatines attack <i>now?</i>",
