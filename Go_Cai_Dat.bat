@@ -1,6 +1,6 @@
 @echo off
 setlocal EnableDelayedExpansion
-title GO BO VIET HOA SCAVLAND v3.0.0 - By Diiexe
+title GO BO VIET HOA SCAVLAND v0.9.23-r1 - By Diiexe
 
 if /i not "%~1"=="--no-elevate" (
     net session >nul 2>&1

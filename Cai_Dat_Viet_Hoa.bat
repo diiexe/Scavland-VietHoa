@@ -1,6 +1,6 @@
 @echo off
 setlocal EnableDelayedExpansion
-title CAI DAT VA GO BO VIET HOA SCAVLAND v3.0.0 - By Diiexe
+title CAI DAT VA GO BO VIET HOA SCAVLAND v0.9.23-r1 - By Diiexe
 
 if /i not "%~1"=="--no-elevate" (
     net session >nul 2>&1
@@ -29,7 +29,7 @@ echo                \____ ^| ^|__^|^|__^| \___  ^>/__/\_ \ \___  ^>
 echo                     \/              \/       \/     \/
 echo                 Thuc hien boi: Diiexe (https://github.com/diiexe)
 echo ------------------------------------------------------------------------
-echo        VIET HOA SCAVLAND v3.0.0  ^|  Game ho tro: Steam v0.9.23
+echo        VIET HOA SCAVLAND v0.9.23-r1  ^|  Game ho tro: Steam v0.9.23
 echo       Co che: Native Content Mod (Khong sua bat ky tep goc nao)
 echo   [FREE 100%%] Ban dich chia se MIEN PHI 100%% boi Diiexe.
 echo   Neu ban phai tra tien mua o bat ky dau thi ban da bi lua dao.
@@ -175,7 +175,7 @@ if exist "!CLEAN_PATH!\Scavland_Data\ScriptingAssemblies.json" (
     echo.
     echo ========================================================================
     echo [CANH BAO] Thu muc nay la ban Scavland UNITY CU (truoc v0.9.x).
-    echo Ban Viet Hoa v3.0.0 danh cho ban Steam moi (v0.9.23+).
+    echo Ban Viet Hoa v0.9.23-r1 danh cho ban Steam moi (v0.9.23+).
     echo Vui long cap nhat game tren Steam hoac dung ban Viet Hoa v2.0.0 cu.
     echo ========================================================================
     echo.
@@ -256,7 +256,7 @@ if exist "!GAME_DIR!\Mods\backup_goc" rmdir /S /Q "!GAME_DIR!\Mods\backup_goc"
 echo [OK] Da xoa sach ban cu, dang cai moi lai...
 :SKIP_REINSTALL
 
-echo [3/3] Dang chep goi Viet Hoa v3.0.0 vao Mods\ScavlandVietHoa...
+echo [3/3] Dang chep goi Viet Hoa v0.9.23-r1 vao Mods\ScavlandVietHoa...
 xcopy /E /I /Y /Q "!MOD_SRC!" "!GAME_DIR!\Mods\ScavlandVietHoa" >nul
 if not exist "!GAME_DIR!\Mods\ScavlandVietHoa\mod.json" (
     echo [LOI] Chep du lieu mod that bai. Vui long thu lai.
@@ -266,7 +266,7 @@ if not exist "!GAME_DIR!\Mods\ScavlandVietHoa\mod.json" (
 
 echo.
 echo ========================================================================
-echo [HOAN TAT] Da cai dat Viet Hoa Scavland v3.0.0 thanh cong.
+echo [HOAN TAT] Da cai dat Viet Hoa Scavland v0.9.23-r1 thanh cong.
 echo            Thuc hien boi: Diiexe (https://github.com/diiexe)
 echo ========================================================================
 echo.

@@ -1,12 +1,12 @@
-# Scavland Việt Hóa (v3.0.0) — Bản Dịch Tiếng Việt (Vietsub / Vietnamese Mod)
+# Scavland Việt Hóa (v0.9.23-r1) — Bản Dịch Tiếng Việt (Vietsub / Vietnamese Mod)
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Bản_dịch-v3.0.0-21262d?style=for-the-badge" alt="Bản dịch" />
+  <img src="https://img.shields.io/badge/Bản_dịch-v0.9.23--r1-21262d?style=for-the-badge" alt="Bản dịch" />
   <img src="https://img.shields.io/badge/Game-Steam_v0.9.23-21262d?style=for-the-badge" alt="Phiên bản game" />
-  <img src="https://img.shields.io/badge/Cập_nhật-30%2F12%2F2026-21262d?style=for-the-badge" alt="Ngày cập nhật" />
+  <img src="https://img.shields.io/badge/Cập_nhật-31%2F12%2F2026-21262d?style=for-the-badge" alt="Ngày cập nhật" />
 </p>
 
-Bản **Việt hóa Scavland** (Bản dịch Tiếng Việt / Vietsub / Vietnamese Mod) hỗ trợ **Steam v0.9.23**, cập nhật ngày **30/12/2026**.
+Bản **Việt hóa Scavland** (Bản dịch Tiếng Việt / Vietsub / Vietnamese Mod) hỗ trợ **Steam v0.9.23**, cập nhật ngày **31/12/2026**.
 
 ---
 
@@ -35,7 +35,7 @@ Bản **Việt hóa Scavland** (Bản dịch Tiếng Việt / Vietsub / Vietname
 ## Hướng dẫn cài đặt & Gỡ bỏ
 
 ### Cài đặt tự động
-1. Tải **`Scavland_VietHoa_v3.0.0.zip`** trong mục **[Releases](https://github.com/diiexe/Scavland-VietHoa/releases)** và giải nén.
+1. Tải **`Scavland-Viet-Hoa-v0.9.23-r1.zip`** trong mục **[Releases](https://github.com/diiexe/Scavland-VietHoa/releases)** và giải nén.
 2. Chạy **`Cai_Dat_Viet_Hoa.bat`**, chọn **`1`**.
    - Nếu bộ cài tự tìm thấy thư mục game, chỉ cần nhấn **Enter**.
    - Nếu cài ở chỗ khác, nhấn **`B`** để mở cửa sổ chọn trực tiếp file **`Scavland.exe`** (hoặc **Copy & Dán** đường dẫn thư mục chứa `Scavland.exe` rồi nhấn **Enter**).

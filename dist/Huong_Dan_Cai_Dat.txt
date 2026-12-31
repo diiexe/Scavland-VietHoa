@@ -1,10 +1,10 @@
 ========================================================================
-          HUONG DAN CAI DAT VIET HOA SCAVLAND (v3.0.0)
+          HUONG DAN CAI DAT VIET HOA SCAVLAND (v0.9.23-r1)
           Thuc hien boi: Diiexe (https://github.com/diiexe)
 ========================================================================
 
-- Ngay cap nhat:          30/12/2026
-- Phien ban ban dich:     v3.0.0
+- Ngay cap nhat:          31/12/2026
+- Phien ban ban dich:     v0.9.23-r1
 - Phien ban game ho tro:  Steam v0.9.23
 
 [LUU Y - MIEN PHI 100%]
@@ -18,7 +18,7 @@
 ------------------------------------------------------------------------
 1. CAI DAT TU DONG (KHUYEN DUNG)
 ------------------------------------------------------------------------
-Buoc 1: Giai nen Scavland_VietHoa_v3.0.0.zip.
+Buoc 1: Giai nen Scavland-Viet-Hoa-v0.9.23-r1.zip.
 Buoc 2: Chay "Cai_Dat_Viet_Hoa.bat", chon phim 1.
         - Neu tu tim thay thu muc game: nhan Enter.
         - Neu cai cho khac: nhap phim B de mo cua so chon file Scavland.exe,
@@ -31,7 +31,8 @@ Buoc 3: Mo game va choi.
 ------------------------------------------------------------------------
 2. CAI DAT THU CONG
 ------------------------------------------------------------------------
-Chep thu muc "files\Mods\ScavlandVietHoa" vao "<Thu muc game>\Mods\".
+Chep thu muc "files\Mods\ScavlandVietHoa" vao "<Thu muc game>\Mods\"
+(neu chua co thu muc Mods thi tu tao moi).
 
 ------------------------------------------------------------------------
 3. GO BO (KHOI PHUC GAME GOC 100%)
