@@ -39498,7 +39498,7 @@
     "Feedback.Description.Placeholder": {
       "en": "Tell us what happened or what you would like to suggest...",
       "ru": "Расскажите, что произошло или что вы хотите предложить...",
-      "vi": "Kể cho chúng tôi chuyện gì đã xảy ra hoặc bạn muốn góp ý gì..."
+      "vi": "Kể xem chuyện gì đã xảy ra, hoặc bạn muốn góp ý gì..."
     },
     "Feedback.Discord.Placeholder": {
       "en": "Discord (optional)",
@@ -39623,7 +39623,7 @@
     "InventoryItemAction.Learn": {
       "en": "Learn",
       "ru": "Изучить",
-      "vi": "Tìm hiểu"
+      "vi": "Học"
     },
     "InventoryItemAction.LoadMagazine": {
       "en": "Load",
@@ -39638,12 +39638,12 @@
     "InventoryItemAction.RemoveMuzzle": {
       "en": "Remove muzzle",
       "ru": "Снять дульное устройство",
-      "vi": "Tháo thiết bị đầu nòng"
+      "vi": "Tháo đầu nòng"
     },
     "InventoryItemAction.RemoveSight": {
       "en": "Remove optic",
       "ru": "Снять прицел",
-      "vi": "Tháo kính ngắm"
+      "vi": "Tháo ống ngắm"
     },
     "InventoryItemAction.Repair": {
       "en": "Repair",
@@ -39833,7 +39833,7 @@
     "SFXVolume": {
       "en": "SFX Volume",
       "ru": "Громкость звуковых эффектов",
-      "vi": "Âm lượng SFX"
+      "vi": "Âm lượng hiệu ứng"
     },
     "UIVolume": {
       "en": "UI Volume",
@@ -39983,7 +39983,7 @@
     "Gun.Ergonomics": {
       "en": "Ergonomics",
       "ru": "Эргономика",
-      "vi": "Công thái học"
+      "vi": "Độ vừa tay"
     },
     "Gun.ReloadSpeed": {
       "en": "Reload Speed",
@@ -39998,7 +39998,7 @@
     "Gun.OneSight": {
       "en": "You can only have one sight, remove the current one to add another",
       "ru": "Можно установить только один прицел. Снимите текущий, чтобы установить другой.",
-      "vi": "Chỉ lắp được một kính ngắm. Tháo cái đang lắp ra rồi lắp cái khác."
+      "vi": "Chỉ lắp được một ống ngắm. Tháo cái đang lắp ra rồi lắp cái khác."
     },
     "Attribute.Health": {
       "en": "Health",
@@ -40288,12 +40288,12 @@
     "ExitToMainMenu.SavePrompt": {
       "en": "Save before returning to the Main Menu?",
       "ru": "Сохранить игру перед возвратом в главное меню?",
-      "vi": "Lưu game trước khi về màn hình chính?"
+      "vi": "Lưu game trước khi về menu chính?"
     },
     "Gameplay.CameraSize": {
       "en": "CAMERA SIZE",
       "ru": "РАЗМЕР КАМЕРЫ",
-      "vi": "TẦM NHÌN CAMERA"
+      "vi": "CỠ CAMERA"
     },
     "ActionKey.Hold": {
       "en": "Hold",
@@ -40338,7 +40338,7 @@
     "NewGame.Value.DropSomeLoot": {
       "en": "Drop some loot",
       "ru": "Часть добычи выпадает",
-      "vi": "Rơi bớt đồ"
+      "vi": "Rơi một phần đồ"
     },
     "NewGame.Value.LoseEverything": {
       "en": "Lose everything",
@@ -40403,7 +40403,7 @@
     "RunMode.IronMan": {
       "en": "Iron Man",
       "ru": "Железный человек",
-      "vi": "Sắt Đá"
+      "vi": "Người Sắt"
     },
     "Gameplay.RunAutosaveInterval": {
       "en": "AUTOSAVE INTERVAL",
@@ -40488,7 +40488,7 @@
     "Journal.CancelJobConfirm": {
       "en": "Cancel this job? -{amount} reputation with {questGiver}",
       "ru": "Отменить это задание? -{amount} репутации у {questGiver}",
-      "vi": "Hủy việc này? Mất {amount} uy tín với {questGiver}"
+      "vi": "Hủy việc này? -{amount} danh tiếng với {questGiver}"
     },
     "Journal.Quests": {
       "en": "Quests",
@@ -40498,7 +40498,7 @@
     "Gameplay.Category.Inventory": {
       "en": "Inventory",
       "ru": "Инвентарь",
-      "vi": "Hành trang"
+      "vi": "Túi đồ"
     },
     "Gameplay.AutomaticItemInfo": {
       "en": "AUTOMATICALLY SHOW ITEM INFO",
@@ -40633,7 +40633,7 @@
     "ItemInfo.FetchStash": {
       "en": "{count} in stash",
       "ru": "{count} в хранилище",
-      "vi": "Trong kho {count}"
+      "vi": "Trong hòm đồ {count}"
     },
     "Gun.Type.AssaultRifle": {
       "en": "Assault Rifle",
@@ -40813,7 +40813,7 @@
     "Journal.MapNotes.Mark": {
       "en": "Mark",
       "ru": "Крестик",
-      "vi": "Đánh dấu"
+      "vi": "Dấu X"
     },
     "Journal.MapNotes.People": {
       "en": "People",
@@ -40908,7 +40908,7 @@
     "Playthrough.radiationDamageMultiplier.Description": {
       "en": "How much health radiation sickness takes from you. Lower values make you more resistant.",
       "ru": "Сколько здоровья отнимает лучевая болезнь. Меньшие значения делают тебя устойчивее.",
-      "vi": "Nhiễm phóng xạ rút của bạn bao nhiêu máu. Càng thấp thì càng kháng phóng xạ tốt."
+      "vi": "Nhiễm phóng xạ rút bao nhiêu máu của bạn. Càng thấp thì càng chống phóng xạ tốt."
     },
     "Playthrough.equipmentDegradation": {
       "en": "WEAPON AND GEAR WEAR",
@@ -40958,7 +40958,7 @@
     "Playthrough.humanAccuracy.Description": {
       "en": "How tightly hostile people group their shots.",
       "ru": "Насколько кучно стреляют враждебные люди.",
-      "vi": "Kẻ địch bắn tụ đạn vào bạn chặt đến mức nào."
+      "vi": "Kẻ địch bắn cụm đạn chụm vào nhau tới mức nào."
     },
     "Playthrough.humanReactionTime": {
       "en": "REACTION TIME",
@@ -40978,7 +40978,7 @@
     "Playthrough.humanSightRange.Description": {
       "en": "How far away people can spot you.",
       "ru": "С какого расстояния люди могут тебя заметить.",
-      "vi": "Người ta phát hiện ra bạn từ xa bao nhiêu."
+      "vi": "Người ta phát hiện ra bạn từ khoảng cách bao xa."
     },
     "Playthrough.humanHearing": {
       "en": "HEARING",
@@ -40988,7 +40988,7 @@
     "Playthrough.humanHearing.Description": {
       "en": "How far away people can hear your gunshots and running.",
       "ru": "С какого расстояния люди слышат твои выстрелы и бег.",
-      "vi": "Người ta nghe được tiếng súng và tiếng bạn chạy từ xa bao nhiêu."
+      "vi": "Người ta nghe được tiếng súng và tiếng bạn chạy từ khoảng cách bao xa."
     },
     "Playthrough.creatureSpawnRate": {
       "en": "CREATURE POPULATION",
@@ -41208,7 +41208,7 @@
     "Playthrough.reputationLoss.Description": {
       "en": "How much reputation you lose when you cancel a job.",
       "ru": "Сколько репутации ты теряешь при отмене работы.",
-      "vi": "Lượng danh tiếng bạn bị trừ khi hủy hợp đồng."
+      "vi": "Lượng danh tiếng bị trừ khi bạn hủy việc."
     },
     "Playthrough.rankRequirement": {
       "en": "RANK REQUIREMENT",
@@ -41238,7 +41238,7 @@
     "Playthrough.Category.HumanEnemies": {
       "en": "HUMAN ENEMIES",
       "ru": "ВРАГИ-ЛЮДИ",
-      "vi": "KẺ ĐỊCH CON NGƯỜI"
+      "vi": "KẺ ĐỊCH LÀ NGƯỜI"
     },
     "Playthrough.Category.Creatures": {
       "en": "CREATURES",
@@ -41298,7 +41298,7 @@
     "Playthrough.Tutorial.Description": {
       "en": "Play the tutorial before the main game begins.",
       "ru": "Пройди обучение перед началом основной игры.",
-      "vi": "Chơi phần hướng dẫn trước khi vào màn chính."
+      "vi": "Chơi phần hướng dẫn trước khi bắt đầu game chính."
     },
     "Playthrough.startingMoney": {
       "en": "STARTING MONEY",
@@ -41393,22 +41393,22 @@
     "Playthrough.jobMoneyMultiplier": {
       "en": "JOB REWARDS",
       "ru": "НАГРАДЫ ЗА ЗАДАНИЯ",
-      "vi": "TIỀN THƯỞNG HỢP ĐỒNG"
+      "vi": "TIỀN THƯỞNG CÔNG VIỆC"
     },
     "Playthrough.jobMoneyMultiplier.Description": {
       "en": "Money paid for completing jobs. Story quest rewards are not affected.",
       "ru": "Деньги за выполненные задания. Награды сюжетных квестов не меняются.",
-      "vi": "Tiền trả cho mỗi hợp đồng hoàn thành. Thưởng nhiệm vụ cốt truyện không bị ảnh hưởng."
+      "vi": "Tiền trả cho mỗi công việc hoàn thành. Thưởng nhiệm vụ cốt truyện không bị ảnh hưởng."
     },
     "Playthrough.jobReputationMultiplier": {
       "en": "REPUTATION GAIN",
       "ru": "РОСТ РЕПУТАЦИИ",
-      "vi": "DANH TIẾNG KIẾM ĐƯỢC"
+      "vi": "TĂNG DANH TIẾNG"
     },
     "Playthrough.jobReputationMultiplier.Description": {
       "en": "Reputation earned from jobs.",
       "ru": "Репутация, получаемая за задания.",
-      "vi": "Lượng danh tiếng kiếm được từ các hợp đồng."
+      "vi": "Lượng danh tiếng kiếm được từ các công việc."
     },
     "Playthrough.Default": {
       "en": "Default",
@@ -41448,7 +41448,7 @@
     "Playthrough.SavePresetPrompt": {
       "en": "Save your custom settings as a preset before starting?",
       "ru": "Сохранить свои настройки как пресет перед началом?",
-      "vi": "Lưu thiết lập tùy chỉnh của bạn thành bộ thiết lập trước khi bắt đầu chứ?"
+      "vi": "Lưu thiết lập tùy chỉnh thành bộ thiết lập trước khi bắt đầu nhé?"
     },
     "Playthrough.PresetSaved": {
       "en": "Preset saved.",
@@ -41583,7 +41583,7 @@
     "LoadingTip.15": {
       "en": "If you ever feel lost, open your Journal to check your jobs, missions, map, and reputation.",
       "ru": "Если почувствуешь, что заблудился, открой Журнал, чтобы проверить задания, миссии, карту и репутацию.",
-      "vi": "Lỡ có bị lạc lối thì mở Nhật Ký ra xem hợp đồng, nhiệm vụ, bản đồ và danh tiếng."
+      "vi": "Lỡ có bị lạc lối thì mở Nhật Ký ra xem công việc, nhiệm vụ, bản đồ và danh tiếng."
     },
     "ShootingRange": {
       "en": "Shooting Range",
@@ -41718,7 +41718,7 @@
     "Playthrough.SavePreset": {
       "en": "SAVE PRESET",
       "ru": "СОХРАНИТЬ ПРЕСЕТ",
-      "vi": "LƯU CÀI ĐẶT"
+      "vi": "LƯU BỘ THIẾT LẬP"
     },
     "Playthrough.Tier.None": {
       "en": "NONE",
@@ -41763,7 +41763,7 @@
     "Playthrough.ShowRunTimer.Description": {
       "en": "Shows a timer at the top of the screen with your play time since your last death. Dying restarts it. Made for streaming.",
       "ru": "Показывает вверху экрана таймер с временем игры после твоей последней смерти. Смерть сбрасывает его. Создано для стримов.",
-      "vi": "Hiển thị đồng hồ ở mép trên màn hình, đếm thời gian chơi kể từ lần chết gần nhất. Chết là đếm lại từ đầu. Làm cho streamer."
+      "vi": "Hiển thị đồng hồ ở mép trên màn hình, đếm thời gian chơi kể từ lần chết gần nhất. Chết là đếm lại từ đầu. Dành cho streamer."
     },
     "Playthrough.ShowDeathCounter": {
       "en": "DEATH COUNTER",
@@ -41773,7 +41773,7 @@
     "Playthrough.ShowDeathCounter.Description": {
       "en": "Shows a skull at the top of the screen with how many times you have died since you launched the game. Made for streaming.",
       "ru": "Показывает вверху экрана череп с числом твоих смертей с момента запуска игры. Создано для стримов.",
-      "vi": "Hiển thị đầu lâu ở mép trên màn hình kèm số lần bạn chết kể từ lúc mở game. Làm cho streamer."
+      "vi": "Hiển thị đầu lâu ở mép trên màn hình kèm số lần bạn chết kể từ lúc mở game. Dành cho streamer."
     },
     "Playthrough.DeletePreviousSavesOnDeath": {
       "en": "DELETE PREVIOUS SAVES ON DEATH",
@@ -42223,12 +42223,12 @@
     "Stats.Slash": {
       "en": "Slash",
       "ru": "Порезы",
-      "vi": "Chém"
+      "vi": "Chống chém"
     },
     "Stats.Ballistic": {
       "en": "Ballistic",
       "ru": "Баллистика",
-      "vi": "Đạn đạo"
+      "vi": "Chống đạn"
     },
     "Stats.Title": {
       "en": "Stats",
@@ -42378,7 +42378,7 @@
     "Survivor.Doubletap.Role": {
       "en": "CAMPFIRE HOST",
       "ru": "ХОЗЯИН КОСТРА",
-      "vi": "CHỦ BẾP LỬA"
+      "vi": "CHỦ TRÌ LỬA TRẠI"
     },
     "Survivor.Doubletap.Text": {
       "en": "A compassionate survivalist hiding a lot of trauma behind his big smile. He spent his early days in isolation, and learned the hard way that no one thrives without community. Like a moth drawn to barrel fires, he now spends time making friends; and when he gets <i>too</i> cheeky, practicing knife skills on his enemies.",
@@ -42398,7 +42398,7 @@
     "Survivor.Flash.Text": {
       "en": "A bulky engineer with the brains and brawn to scare off nerds and thugs alike. After a few traumatizingly long shifts at a Mechanist workshop, Flash decided to work outdoors, letting his inner jock out the cage to bust some heads and looking for old history books he can use to win debates with his old crew.",
       "ru": "Здоровяк-инженер, у которого хватает и мозгов, и мышц, чтобы отпугнуть как ботаников, так и громил. После нескольких травмирующе долгих смен в мастерской Механистов Flash решил работать на свежем воздухе: выпустил из клетки внутреннего качка, чтобы проламывать головы, и ищет старые учебники истории, которыми можно побить старую бригаду в спорах.",
-      "vi": "Một gã kỹ sư to con, vừa có đầu vừa có cơ, dọa cho cả lũ mọt sách lẫn bọn côn đồ chạy té khói. Sau mấy ca trực dài lê thê đến phát rợ ở xưởng Thợ Máy, Flash quyết định ra ngoài trời làm, thả con thú trâu bò trong người ra khỏi lồng để đập vỡ vài cái đầu — và kiếm mấy cuốn sách sử cũ để cãi thắng cả đội cũ của mình."
+      "vi": "Một gã kỹ sư to con, vừa có đầu vừa có cơ, dọa cho cả lũ mọt sách lẫn bọn côn đồ chạy té khói. Sau mấy ca trực dài lê thê đến phát rợn ở xưởng Thợ Máy, Flash quyết định ra ngoài trời làm, thả gã đầu gấu trong người ra khỏi lồng để đập vỡ vài cái đầu — và kiếm mấy cuốn sách sử cũ để cãi thắng cả đội cũ của mình."
     },
     "Survivor.Spy.Name": {
       "en": "Spy",
@@ -42488,7 +42488,7 @@
     "ShootingRange_Rearm": {
       "en": "Re-arm",
       "ru": "Перевооружиться",
-      "vi": "Nạp lại đạn"
+      "vi": "Trang bị lại"
     },
     "ShootingRange_Rearmed": {
       "en": "Re-armed: {0}.",
